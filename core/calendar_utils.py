@@ -127,6 +127,6 @@ class CalendarContext:
                 # Święto w sobotę również obniża wymiar czasu pracy o 8h (art. 130 § 2 KP)!
                 holidays_reducing_norm += 1
 
-        total_hours = (standard_work_days * self.shift_hours) - (holidays_reducing_norm * self.shift_hours)
-        # Opcjonalnie korygujemy o dni robocze pomniejszone o święta
+        # Zgodnie z art. 130 KP wymiar czasu pracy dla 1.0 FTE zawsze liczy się po 8h (niezależnie od systemu zmianowego, np. 12h)
+        total_hours = (standard_work_days * 8) - (holidays_reducing_norm * 8)
         return max(0, total_hours)

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl" class="dark">
+<html lang="pl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,23 +8,11 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           colors: {
-            emerald: {
-              400: '#34d399',
-              500: '#10b981',
-              600: '#059669',
-              700: '#047857',
-              800: '#065f46',
-              900: '#064e3b',
-              950: '#022c22'
-            },
-            zinc: {
-              850: '#1e1e24',
-              900: '#18181b',
-              950: '#0f0f12'
+            neutral: {
+              850: '#1f1f23'
             }
           }
         }
@@ -41,53 +29,49 @@
     body { font-family: 'Inter', sans-serif; }
     code, pre { font-family: 'JetBrains Mono', monospace; }
     ::-webkit-scrollbar { height: 6px; width: 6px; }
-    ::-webkit-scrollbar-track { background: #0c0c0e; }
-    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
-    .tab-active { 
-      border-bottom: 2px solid #10b981; 
-      color: #34d399; 
-      font-weight: 600; 
-      background: rgba(16, 185, 129, 0.06); 
+    ::-webkit-scrollbar-track { background: #f4f4f5; }
+    ::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #a1a1aa; }
+    .tab-active {
+      border-bottom: 2px solid #09090b;
+      color: #09090b;
+      font-weight: 600;
+      background: #ffffff;
     }
   </style>
 </head>
-<body class="bg-[#0b0b0e] text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500 selection:text-black">
+<body class="bg-neutral-50 text-neutral-900 min-h-screen flex flex-col antialiased selection:bg-black selection:text-white">
 
   <!-- TOP BAR -->
-  <header class="border-b border-zinc-800/80 bg-zinc-900/90 backdrop-blur sticky top-0 z-50 px-6 py-3 flex items-center justify-between shadow-xl">
+  <header class="border-b border-neutral-200 bg-white/95 backdrop-blur sticky top-0 z-50 px-6 py-3 flex items-center justify-between shadow-sm">
     <div class="flex items-center gap-3.5">
-      <div class="h-10 w-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-800 flex items-center justify-center shadow-lg shadow-emerald-900/30 border border-emerald-500/20">
-        <i data-lucide="calendar-range" class="w-5 h-5 text-emerald-200"></i>
-      </div>
       <div>
         <div class="flex items-center gap-2">
-          <h1 class="font-bold text-lg tracking-tight text-zinc-100 flex items-center gap-2">
+          <h1 class="font-bold text-lg tracking-tight text-neutral-950 flex items-center gap-2">
             RCP Scheduler Studio
-            <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">Research & Enterprise Edition</span>
           </h1>
-          <span class="text-xs bg-zinc-800/80 text-zinc-400 font-mono px-2 py-0.5 rounded border border-zinc-700/60">Go Core :8080</span>
+          <span class="text-xs bg-neutral-100 text-neutral-600 font-mono px-2 py-0.5 rounded border border-neutral-200">Go Core :8080</span>
         </div>
-        <p class="text-xs text-zinc-400">Optymalizacja matematyczna harmonogramów (OR-Tools CP-SAT & SCIP MILP) z analizą kosztów KP</p>
+        <p class="text-xs text-neutral-500">Optymalizacja matematyczna harmonogramów (OR-Tools CP-SAT & SCIP MILP) z analizą kosztów KP</p>
       </div>
     </div>
 
     <!-- Prawy pasek akcji -->
     <div class="flex items-center gap-2.5">
-      <button onclick="runBenchmarkMode()" id="benchHeaderBtn" class="text-xs flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-600/50 shadow-sm transition">
-        <i data-lucide="zap" class="w-3.5 h-3.5 text-emerald-400 fill-emerald-400"></i> Pojedynek CP-SAT vs SCIP
+      <button onclick="runBenchmarkMode()" id="benchHeaderBtn" class="text-xs flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-neutral-100 text-neutral-900 font-medium border border-neutral-300 shadow-sm transition">
+        <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-500 fill-amber-500"></i> Pojedynek CP-SAT vs SCIP
       </button>
-      <button onclick="openCostSummaryModal()" class="text-xs flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-850 text-zinc-300 hover:bg-zinc-800 hover:text-white border border-zinc-700/70 transition">
-        <i data-lucide="badge-dollar-sign" class="w-3.5 h-3.5 text-emerald-400"></i> Kosztorys KP (Art. 151)
+      <button onclick="openCostSummaryModal()" class="text-xs flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-neutral-700 hover:bg-neutral-100 hover:text-black border border-neutral-200 transition">
+        <i data-lucide="badge-dollar-sign" class="w-3.5 h-3.5 text-emerald-600"></i> Kosztorys KP (Art. 151)
       </button>
-      <button onclick="openJsonModal()" class="text-xs flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-850 text-zinc-300 hover:bg-zinc-800 hover:text-white border border-zinc-700/70 transition">
-        <i data-lucide="code" class="w-3.5 h-3.5 text-zinc-400"></i> JSON
+      <button onclick="openJsonModal()" class="text-xs flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-neutral-700 hover:bg-neutral-100 hover:text-black border border-neutral-200 transition">
+        <i data-lucide="code" class="w-3.5 h-3.5 text-neutral-500"></i> JSON
       </button>
-      <a href="http://localhost:8000/docs" target="_blank" class="text-xs flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-850 text-zinc-300 hover:bg-zinc-800 hover:text-white border border-zinc-700/70 transition">
-        <i data-lucide="book-open" class="w-3.5 h-3.5 text-zinc-400"></i> Swagger API
+      <a href="http://localhost:8000/docs" target="_blank" class="text-xs flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-neutral-700 hover:bg-neutral-100 hover:text-black border border-neutral-200 transition">
+        <i data-lucide="book-open" class="w-3.5 h-3.5 text-blue-600"></i> Swagger API
       </a>
-      <button id="exportExcelBtn" onclick="exportToExcel()" disabled class="text-xs flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-30 disabled:cursor-not-allowed text-zinc-950 font-bold shadow-md shadow-emerald-950 transition">
-        <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Pobierz Excel (.xlsx)
+      <button id="exportExcelBtn" onclick="exportToExcel()" disabled class="text-xs flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-black hover:bg-neutral-800 disabled:opacity-30 disabled:cursor-not-allowed text-white font-semibold shadow-sm transition">
+        <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-400"></i> Pobierz Excel (.xlsx)
       </button>
     </div>
   </header>
@@ -97,22 +81,22 @@
 
     <!-- LEWY PANEL: KONFIGURATOR (5/12 kolumn) -->
     <div class="lg:col-span-5 xl:col-span-4 flex flex-col gap-4">
-      
+
       <!-- Karta główna konfiguratora -->
-      <div class="bg-zinc-900/90 border border-zinc-800/90 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
-        
+      <div class="bg-white border border-neutral-200 rounded-2xl shadow-sm flex flex-col overflow-hidden">
+
         <!-- Pasek zakładek -->
-        <div class="flex border-b border-zinc-800 bg-zinc-950/70 overflow-x-auto text-xs">
+        <div class="flex border-b border-neutral-200 bg-neutral-50 overflow-x-auto text-xs">
           <button onclick="switchTab('tab-general')" id="btn-tab-general" class="tab-btn tab-active px-3 py-2.5 flex items-center gap-1.5 whitespace-nowrap transition">
             <i data-lucide="cpu" class="w-3.5 h-3.5"></i> Solver & Daty
           </button>
-          <button onclick="switchTab('tab-kp')" id="btn-tab-kp" class="tab-btn px-3 py-2.5 text-zinc-400 hover:text-zinc-200 flex items-center gap-1.5 whitespace-nowrap transition">
+          <button onclick="switchTab('tab-kp')" id="btn-tab-kp" class="tab-btn px-3 py-2.5 text-neutral-500 hover:text-black flex items-center gap-1.5 whitespace-nowrap transition">
             <i data-lucide="scale" class="w-3.5 h-3.5"></i> Prawo & Koszty
           </button>
-          <button onclick="switchTab('tab-employees')" id="btn-tab-employees" class="tab-btn px-3 py-2.5 text-zinc-400 hover:text-zinc-200 flex items-center gap-1.5 whitespace-nowrap transition">
-            <i data-lucide="users" class="w-3.5 h-3.5"></i> Kadra (<span id="empCountBadge" class="text-emerald-400 font-mono">8</span>)
+          <button onclick="switchTab('tab-employees')" id="btn-tab-employees" class="tab-btn px-3 py-2.5 text-neutral-500 hover:text-black flex items-center gap-1.5 whitespace-nowrap transition">
+            <i data-lucide="users" class="w-3.5 h-3.5"></i> Kadra (<span id="empCountBadge" class="text-neutral-900 font-mono font-semibold">8</span>)
           </button>
-          <button onclick="switchTab('tab-shifts')" id="btn-tab-shifts" class="tab-btn px-3 py-2.5 text-zinc-400 hover:text-zinc-200 flex items-center gap-1.5 whitespace-nowrap transition">
+          <button onclick="switchTab('tab-shifts')" id="btn-tab-shifts" class="tab-btn px-3 py-2.5 text-neutral-500 hover:text-black flex items-center gap-1.5 whitespace-nowrap transition">
             <i data-lucide="clock" class="w-3.5 h-3.5"></i> Zmiany & Popyt
           </button>
         </div>
@@ -123,10 +107,10 @@
           <div id="tab-general" class="tab-pane space-y-4">
             <!-- Scenariusz biznesowy -->
             <div>
-              <label class="text-xs font-semibold text-zinc-300 flex items-center gap-1.5 mb-1.5">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-400"></i> Gotowy Scenariusz Biznesowy (Preset)
+              <label class="text-xs font-semibold text-neutral-800 flex items-center gap-1.5 mb-1.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-neutral-900"></i> Gotowy Scenariusz Biznesowy (Preset)
               </label>
-              <select id="scenarioPreset" onchange="loadPreset(this.value)" class="w-full bg-zinc-950 border border-zinc-700/80 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500 transition">
+              <select id="scenarioPreset" onchange="loadPreset(this.value)" class="w-full bg-white border border-neutral-300 rounded-xl px-3 py-2 text-xs text-neutral-900 focus:outline-none focus:border-black transition">
                 <option value="multi_skill">1. Zespół Wielospecjalistyczny (Kierownicy, Med, UDT - 3x8h)</option>
                 <option value="shift_12h">2. System Równoważny 12h (Dzień / Noc 2x12h, Ochrona/Szpital)</option>
                 <option value="holidays_turn">3. Przełom Miesięcy (1 i 11 Listopada, Święta PL, Art. 130 KP)</option>
@@ -136,20 +120,20 @@
 
             <!-- Wybór Algorytmu -->
             <div>
-              <label class="text-xs font-semibold text-zinc-300 mb-1.5 block">Silnik Matematyczny</label>
+              <label class="text-xs font-semibold text-neutral-800 mb-1.5 block">Silnik Matematyczny</label>
               <div class="grid grid-cols-2 gap-2">
-                <label class="cursor-pointer border border-zinc-800 bg-zinc-950/80 rounded-xl p-2.5 flex items-center gap-2 has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-500/10 transition">
-                  <input type="radio" name="solverChoice" value="cp-sat" checked class="accent-emerald-500">
+                <label class="cursor-pointer border border-neutral-200 bg-white rounded-xl p-2.5 flex items-center gap-2 has-[:checked]:border-black has-[:checked]:bg-neutral-100/70 transition">
+                  <input type="radio" name="solverChoice" value="cp-sat" checked class="accent-black">
                   <div>
-                    <div class="text-xs font-bold text-zinc-100 flex items-center gap-1">CP-SAT <span class="text-[9px] bg-emerald-500/20 text-emerald-400 px-1 py-0.2 rounded font-mono">Fast CP</span></div>
-                    <div class="text-[10px] text-zinc-400">Google OR-Tools</div>
+                    <div class="text-xs font-bold text-neutral-950 flex items-center gap-1">CP-SAT <span class="text-[9px] bg-blue-50 text-blue-700 border border-blue-200 px-1 py-0.2 rounded font-mono">Fast CP</span></div>
+                    <div class="text-[10px] text-neutral-500">Google OR-Tools</div>
                   </div>
                 </label>
-                <label class="cursor-pointer border border-zinc-800 bg-zinc-950/80 rounded-xl p-2.5 flex items-center gap-2 has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-500/10 transition">
-                  <input type="radio" name="solverChoice" value="scip" class="accent-emerald-500">
+                <label class="cursor-pointer border border-neutral-200 bg-white rounded-xl p-2.5 flex items-center gap-2 has-[:checked]:border-black has-[:checked]:bg-neutral-100/70 transition">
+                  <input type="radio" name="solverChoice" value="scip" class="accent-black">
                   <div>
-                    <div class="text-xs font-bold text-zinc-100 flex items-center gap-1">SCIP <span class="text-[9px] bg-zinc-700 text-zinc-300 px-1 py-0.2 rounded font-mono">MILP</span></div>
-                    <div class="text-[10px] text-zinc-400">PySCIPOpt Exact</div>
+                    <div class="text-xs font-bold text-neutral-950 flex items-center gap-1">SCIP <span class="text-[9px] bg-orange-50 text-orange-700 border border-orange-200 px-1 py-0.2 rounded font-mono">MILP</span></div>
+                    <div class="text-[10px] text-neutral-500">PySCIPOpt Exact</div>
                   </div>
                 </label>
               </div>
@@ -158,23 +142,23 @@
             <!-- Zakres Dat -->
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="text-xs font-medium text-zinc-300 mb-1 block">Początek okresu</label>
-                <input type="date" id="startDate" value="2026-11-02" onchange="markCustom()" class="w-full bg-zinc-950 border border-zinc-700/80 rounded-xl px-2.5 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500">
+                <label class="text-xs font-medium text-neutral-700 mb-1 block">Początek okresu</label>
+                <input type="date" id="startDate" value="2026-11-02" onchange="markCustom()" class="w-full bg-white border border-neutral-300 rounded-xl px-2.5 py-2 text-xs text-neutral-900 focus:outline-none focus:border-black">
               </div>
               <div>
-                <label class="text-xs font-medium text-zinc-300 mb-1 block">Koniec okresu</label>
-                <input type="date" id="endDate" value="2026-11-15" onchange="markCustom()" class="w-full bg-zinc-950 border border-zinc-700/80 rounded-xl px-2.5 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500">
+                <label class="text-xs font-medium text-neutral-700 mb-1 block">Koniec okresu</label>
+                <input type="date" id="endDate" value="2026-11-15" onchange="markCustom()" class="w-full bg-white border border-neutral-300 rounded-xl px-2.5 py-2 text-xs text-neutral-900 focus:outline-none focus:border-black">
               </div>
             </div>
 
             <!-- Limit czasu obliczeń (Time Limit) -->
             <div>
               <div class="flex justify-between items-center text-xs mb-1">
-                <span class="text-zinc-300 font-medium">Limit czasu obliczeń:</span>
-                <span id="timeLimitVal" class="font-mono text-emerald-400 font-semibold">15 s</span>
+                <span class="text-neutral-700 font-medium">Limit czasu obliczeń:</span>
+                <span id="timeLimitVal" class="font-mono text-black font-semibold">15 s</span>
               </div>
-              <input type="range" id="timeLimit" min="2" max="60" value="15" step="1" oninput="document.getElementById('timeLimitVal').textContent = this.value + ' s'" class="w-full accent-emerald-500 cursor-pointer">
-              <div class="flex justify-between text-[10px] text-zinc-500 mt-0.5">
+              <input type="range" id="timeLimit" min="2" max="60" value="15" step="1" oninput="document.getElementById('timeLimitVal').textContent = this.value + ' s'" class="w-full accent-black cursor-pointer">
+              <div class="flex justify-between text-[10px] text-neutral-400 mt-0.5">
                 <span>2s (Szybki szkic)</span>
                 <span>15s (Optymalny)</span>
                 <span>60s (Dowód matematyczny)</span>
@@ -182,92 +166,95 @@
             </div>
 
             <!-- Ręczny nadpis normy godzinowej -->
-            <div class="pt-2 border-t border-zinc-800/80">
+            <div class="pt-2 border-t border-neutral-200">
               <div class="flex items-center justify-between mb-1.5">
-                <label class="text-xs font-medium text-zinc-300">Wymuś sztywny limit godzin (Opcjonalne):</label>
-                <span class="text-[10px] text-zinc-500">(Zastępuje Art. 130 KP)</span>
+                <label class="text-xs font-medium text-neutral-700">Wymuś sztywny limit godzin (Opcjonalne):</label>
+                <span class="text-[10px] text-neutral-400">(Zastępuje Art. 130 KP)</span>
               </div>
-              <input type="number" id="manualNormHours" placeholder="np. 80 (pozostaw puste dla auto Art. 130 KP)" class="w-full bg-zinc-950 border border-zinc-700/80 rounded-xl px-3 py-1.5 text-xs text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-emerald-500">
+              <input type="number" id="manualNormHours" placeholder="np. 80 (pozostaw puste dla auto Art. 130 KP)" class="w-full bg-white border border-neutral-300 rounded-xl px-3 py-1.5 text-xs text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-black">
             </div>
 
           </div>
 
           <!-- ================= TAB 2: KODEKS PRACY I KOSZTY ================= -->
           <div id="tab-kp" class="tab-pane hidden space-y-3.5">
-            <div class="bg-zinc-950/70 p-3 rounded-xl border border-zinc-800 text-xs text-zinc-400 leading-relaxed">
+            <div class="bg-neutral-50 p-3 rounded-xl border border-neutral-200 text-xs text-neutral-600 leading-relaxed">
               Konfiguruj obostrzenia polskiego Prawa Pracy oraz parametry kalkulatora dodatków płacowych.
             </div>
 
             <div class="space-y-2">
-              <label class="flex items-start gap-2.5 text-xs text-zinc-300 cursor-pointer p-2 rounded-lg hover:bg-zinc-800/50 transition">
-                <input type="checkbox" id="autoNorm" checked class="mt-0.5 rounded accent-emerald-500">
+              <label class="flex items-start gap-2.5 text-xs text-neutral-700 cursor-pointer p-2 rounded-lg hover:bg-neutral-50 transition">
+                <input type="checkbox" id="autoNorm" checked class="mt-0.5 rounded accent-black">
                 <div>
-                  <div class="font-semibold text-zinc-200">Automatyczna norma godzinowa (Art. 130 KP)</div>
-                  <div class="text-[11px] text-zinc-400">Wylicza wymiar: (tygodnie * 40h) + (dni wystające * 8h) - (święta pon-sb * 8h) * FTE.</div>
+                  <div class="font-semibold text-neutral-900">Automatyczna norma godzinowa (Art. 130 KP)</div>
+                  <div class="text-[11px] text-neutral-500">Wylicza wymiar: (tygodnie * 40h) + (dni wystające * 8h) - (święta pon-sb * 8h) * FTE.</div>
                 </div>
               </label>
 
-              <label class="flex items-start gap-2.5 text-xs text-zinc-300 cursor-pointer p-2 rounded-lg hover:bg-zinc-800/50 transition">
-                <input type="checkbox" id="sundayRule" checked class="mt-0.5 rounded accent-emerald-500">
+              <label class="flex items-start gap-2.5 text-xs text-neutral-700 cursor-pointer p-2 rounded-lg hover:bg-neutral-50 transition">
+                <input type="checkbox" id="sundayRule" checked class="mt-0.5 rounded accent-black">
                 <div>
-                  <div class="font-semibold text-zinc-200">Gwarancja wolnej niedzieli (Art. 151.10 KP)</div>
-                  <div class="text-[11px] text-zinc-400">Pracujący w niedziele musi mieć zapewnioną co najmniej 1 całkowicie wolną niedzielę na 4 tygodnie.</div>
+                  <div class="font-semibold text-neutral-900">Gwarancja wolnej niedzieli (Art. 151.10 KP)</div>
+                  <div class="text-[11px] text-neutral-500">Pracujący w niedziele musi mieć zapewnioną co najmniej 1 całkowicie wolną niedzielę na 4 tygodnie.</div>
                 </div>
               </label>
 
-              <label class="flex items-start gap-2.5 text-xs text-zinc-300 cursor-pointer p-2 rounded-lg hover:bg-zinc-800/50 transition">
-                <input type="checkbox" id="forwardRotation" class="mt-0.5 rounded accent-emerald-500">
+              <label class="flex items-start gap-2.5 text-xs text-neutral-700 cursor-pointer p-2 rounded-lg hover:bg-neutral-50 transition">
+                <input type="checkbox" id="forwardRotation" class="mt-0.5 rounded accent-black">
                 <div>
-                  <div class="font-semibold text-zinc-200">Ergonomia: Zakaz rotacji wstecznej</div>
-                  <div class="text-[11px] text-zinc-400">Zapobiega planowaniu zmian w cyklu wstecznym (np. Noc $\rightarrow$ Popołudnie lub Popołudnie $\rightarrow$ Rano).</div>
+                  <div class="font-semibold text-neutral-900">Ergonomia: Zakaz rotacji wstecznej</div>
+                  <div class="text-[11px] text-neutral-500">Zapobiega planowaniu zmian w cyklu wstecznym (np. Noc → Popołudnie lub Popołudnie → Rano).</div>
                 </div>
               </label>
 
-              <label class="flex items-start gap-2.5 text-xs text-zinc-300 cursor-pointer p-2 rounded-lg hover:bg-zinc-800/50 transition">
-                <input type="checkbox" id="fairnessNights" checked class="mt-0.5 rounded accent-emerald-500">
+              <label class="flex items-start gap-2.5 text-xs text-neutral-700 cursor-pointer p-2 rounded-lg hover:bg-neutral-50 transition">
+                <input type="checkbox" id="fairnessNights" checked class="mt-0.5 rounded accent-black">
                 <div>
-                  <div class="font-semibold text-zinc-200">Sprawiedliwy podział uciążliwości (Nocek)</div>
-                  <div class="text-[11px] text-zinc-400">Algorytm równoważy obciążenie nocnymi zmianami pomiędzy wszystkich uprawnionych pracowników.</div>
+                  <div class="font-semibold text-neutral-900">Sprawiedliwy podział uciążliwości (Nocek)</div>
+                  <div class="text-[11px] text-neutral-500">Algorytm równoważy obciążenie nocnymi zmianami pomiędzy wszystkich uprawnionych pracowników.</div>
                 </div>
               </label>
             </div>
 
             <!-- Parametry finansowe KP -->
-            <div class="pt-2 border-t border-zinc-800/80 space-y-2">
-              <span class="text-xs font-semibold text-zinc-200 flex items-center gap-1.5">
-                <i data-lucide="coins" class="w-3.5 h-3.5 text-emerald-400"></i> Stawki i Parametry Finansowe
+            <div class="pt-2 border-t border-neutral-200 space-y-2">
+              <span class="text-xs font-semibold text-neutral-900 flex items-center gap-1.5">
+                <i data-lucide="coins" class="w-3.5 h-3.5 text-amber-600"></i> Stawki i Parametry Finansowe
               </span>
               <div class="grid grid-cols-2 gap-2 text-[11px]">
                 <div>
-                  <label class="text-zinc-400 block mb-0.5">Bazowa stawka [zł/h]:</label>
-                  <input type="number" id="baseHourlyRate" value="35" min="20" max="300" onchange="markCustom()" class="w-full bg-zinc-950 border border-zinc-700/80 rounded px-2 py-1 text-zinc-200 font-mono focus:border-emerald-500">
+                  <label class="text-neutral-500 block mb-0.5">Bazowa stawka [zł/h]:</label>
+                  <input type="number" id="baseHourlyRate" value="35" min="20" max="300" onchange="markCustom()" class="w-full bg-white border border-neutral-300 rounded px-2 py-1 text-neutral-900 font-mono focus:outline-none focus:border-black">
                 </div>
                 <div>
-                  <label class="text-zinc-400 block mb-0.5">Dodatek nocny (Art. 151.8):</label>
-                  <input type="number" id="nightBonusPercent" value="20" min="10" max="100" class="w-full bg-zinc-950 border border-zinc-700/80 rounded px-2 py-1 text-zinc-200 font-mono focus:border-emerald-500"> %
+                  <label class="text-neutral-500 block mb-0.5">Dodatek nocny (Art. 151.8):</label>
+                  <div class="flex items-center gap-1">
+                    <input type="number" id="nightBonusPercent" value="20" min="10" max="100" class="w-full bg-white border border-neutral-300 rounded px-2 py-1 text-neutral-900 font-mono focus:outline-none focus:border-black">
+                    <span class="text-neutral-500">%</span>
+                  </div>
                 </div>
               </div>
             </div>
 
             <!-- Limit kolejnych dni pracy -->
-            <div class="pt-2 border-t border-zinc-800/80">
+            <div class="pt-2 border-t border-neutral-200">
               <div class="flex justify-between items-center text-xs mb-1">
-                <span class="text-zinc-300 font-medium">Maks. kolejnych dni pracy (Art. 133 KP odpoczynek 35h):</span>
-                <span id="maxConsecutiveVal" class="font-mono text-emerald-400 font-semibold">6 dni</span>
+                <span class="text-neutral-700 font-medium">Maks. kolejnych dni pracy (Art. 133 KP odpoczynek 35h):</span>
+                <span id="maxConsecutiveVal" class="font-mono text-black font-semibold">6 dni</span>
               </div>
-              <input type="range" id="maxConsecutiveDays" min="3" max="7" value="6" step="1" oninput="document.getElementById('maxConsecutiveVal').textContent = this.value + ' dni'" class="w-full accent-emerald-500 cursor-pointer">
+              <input type="range" id="maxConsecutiveDays" min="3" max="7" value="6" step="1" oninput="document.getElementById('maxConsecutiveVal').textContent = this.value + ' dni'" class="w-full accent-black cursor-pointer">
             </div>
 
             <!-- Dni Zamknięte i Święta Specjalne -->
-            <div class="pt-2 border-t border-zinc-800/80 space-y-2">
+            <div class="pt-2 border-t border-neutral-200 space-y-2">
               <div>
-                <label class="text-xs font-medium text-zinc-300 block mb-1">Dni zamknięte zakładu (Brak pracy, zero obsady):</label>
-                <input type="text" id="closedDaysInput" placeholder="np. 2026-11-01, 2026-12-25" class="w-full bg-zinc-950 border border-zinc-700/80 rounded-xl px-3 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500">
-                <span class="text-[10px] text-zinc-500">Format: RRRR-MM-DD po przecinku</span>
+                <label class="text-xs font-medium text-neutral-700 block mb-1">Dni zamknięte zakładu (Brak pracy, zero obsady):</label>
+                <input type="text" id="closedDaysInput" placeholder="np. 2026-11-01, 2026-12-25" class="w-full bg-white border border-neutral-300 rounded-xl px-3 py-1.5 text-xs text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-black">
+                <span class="text-[10px] text-neutral-400">Format: RRRR-MM-DD po przecinku</span>
               </div>
               <div>
-                <label class="text-xs font-medium text-zinc-300 block mb-1">Dodatkowe święta firmowe (Dni wolne od pracy):</label>
-                <input type="text" id="customHolidaysInput" placeholder="np. 2026-11-02" class="w-full bg-zinc-950 border border-zinc-700/80 rounded-xl px-3 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500">
+                <label class="text-xs font-medium text-neutral-700 block mb-1">Dodatkowe święta firmowe (Dni wolne od pracy):</label>
+                <input type="text" id="customHolidaysInput" placeholder="np. 2026-11-02" class="w-full bg-white border border-neutral-300 rounded-xl px-3 py-1.5 text-xs text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-black">
               </div>
             </div>
 
@@ -276,8 +263,8 @@
           <!-- ================= TAB 3: PRACOWNICY & KADRA ================= -->
           <div id="tab-employees" class="tab-pane hidden space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-zinc-300">Lista Zespołu</span>
-              <button onclick="addEmployeeRow()" class="text-xs bg-emerald-950/60 hover:bg-emerald-900/60 text-emerald-300 border border-emerald-600/40 px-2.5 py-1 rounded-lg flex items-center gap-1 transition">
+              <span class="text-xs font-semibold text-neutral-800">Lista Zespołu</span>
+              <button onclick="addEmployeeRow()" class="text-xs bg-black hover:bg-neutral-800 text-white px-2.5 py-1 rounded-lg flex items-center gap-1 transition font-medium">
                 <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> Dodaj pracownika
               </button>
             </div>
@@ -285,14 +272,14 @@
             <div id="employeesList" class="space-y-2 max-h-[360px] overflow-y-auto pr-1">
               <!-- Renderowane dynamicznie przez JS -->
             </div>
-            <p class="text-[10px] text-zinc-500 italic">Ochrona prawna (Art. 178 KP): Kobiety w ciąży i rodzice dzieci do lat 4 mają ustawowy zakaz pracy w nocy bez zgody.</p>
+            <p class="text-[10px] text-neutral-500 italic">Ochrona prawna (Art. 178 KP): Kobiety w ciąży i rodzice dzieci do lat 4 mają ustawowy zakaz pracy w nocy bez zgody.</p>
           </div>
 
           <!-- ================= TAB 4: SYSTEM ZMIAN I POPYT ================= -->
           <div id="tab-shifts" class="tab-pane hidden space-y-3.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-zinc-300">Model Zmianowy</span>
-              <select id="shiftSystemPreset" onchange="changeShiftSystem(this.value)" class="bg-zinc-950 border border-zinc-700 rounded-lg text-xs px-2 py-1 text-zinc-200 focus:outline-none focus:border-emerald-500">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-neutral-800 whitespace-nowrap">Model Zmianowy</span>
+              <select id="shiftSystemPreset" onchange="changeShiftSystem(this.value)" class="bg-white border border-neutral-300 rounded-lg text-xs px-2 py-1 text-neutral-900 focus:outline-none focus:border-black">
                 <option value="3x8">System 3-zmianowy (3x8h: Rano, Popołudnie, Noc)</option>
                 <option value="2x12">System równoważny (2x12h: Dzień, Noc)</option>
                 <option value="1x8">Biurowy jednozmianowy (1x8h)</option>
@@ -300,9 +287,9 @@
             </div>
 
             <!-- Tabela zmian roboczych -->
-            <div class="border border-zinc-800 rounded-xl overflow-hidden text-xs">
+            <div class="border border-neutral-200 rounded-xl overflow-hidden text-xs">
               <table class="w-full text-left">
-                <thead class="bg-zinc-950 text-zinc-400 border-b border-zinc-800 text-[10px] uppercase">
+                <thead class="bg-neutral-50 text-neutral-500 border-b border-neutral-200 text-[10px] uppercase">
                   <tr>
                     <th class="p-2">ID</th>
                     <th class="p-2">Nazwa</th>
@@ -311,17 +298,17 @@
                     <th class="p-2">Min. obsada/dzień</th>
                   </tr>
                 </thead>
-                <tbody id="shiftsTableBody" class="divide-y divide-zinc-800/60 bg-zinc-900/40">
+                <tbody id="shiftsTableBody" class="divide-y divide-neutral-200 bg-white">
                   <!-- Wypełniane przez JS -->
                 </tbody>
               </table>
             </div>
 
             <!-- Popyt na specjalizacje (Skills Demand) -->
-            <div class="pt-2 border-t border-zinc-800 space-y-2">
+            <div class="pt-2 border-t border-neutral-200 space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-zinc-300">Wymóg Kwalifikacji na Zmianach</span>
-                <button onclick="addSkillDemandRow()" class="text-[11px] bg-zinc-800 hover:bg-zinc-700 text-zinc-300 px-2 py-0.5 rounded border border-zinc-700">
+                <span class="text-xs font-semibold text-neutral-800">Wymóg Kwalifikacji na Zmianach</span>
+                <button onclick="addSkillDemandRow()" class="text-[11px] bg-white hover:bg-neutral-100 text-neutral-800 px-2 py-0.5 rounded border border-neutral-300 font-medium">
                   + Dodaj wymóg
                 </button>
               </div>
@@ -335,42 +322,42 @@
         </div>
 
         <!-- PRZYCISKI GENEROWANIA / BENCHMARKU -->
-        <div class="p-4 border-t border-zinc-800 bg-zinc-950/80 space-y-2">
-          <button id="generateBtn" onclick="runOptimization()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-zinc-950 font-bold text-sm shadow-lg shadow-emerald-950/40 flex items-center justify-center gap-2 transition active:scale-[0.99]">
-            <span id="btnIcon"><i data-lucide="play" class="w-4 h-4 fill-zinc-950"></i></span>
+        <div class="p-4 border-t border-neutral-200 bg-neutral-50 space-y-2">
+          <button id="generateBtn" onclick="runOptimization()" class="w-full py-3 px-4 rounded-xl bg-black hover:bg-neutral-800 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition active:scale-[0.99]">
+            <span id="btnIcon"><i data-lucide="play" class="w-4 h-4 fill-white"></i></span>
             <span id="btnText">Uruchom Optymalizację Grafiku</span>
           </button>
-          <button onclick="runBenchmarkMode()" class="w-full py-2 px-3 rounded-lg bg-zinc-850 hover:bg-zinc-800 text-emerald-400 hover:text-emerald-300 font-semibold text-xs border border-zinc-700/80 flex items-center justify-center gap-1.5 transition">
-            <i data-lucide="swords" class="w-3.5 h-3.5"></i> Porównaj CP-SAT z SCIP (Pojedynek Solwerów)
+          <button onclick="runBenchmarkMode()" class="w-full py-2 px-3 rounded-lg bg-white hover:bg-neutral-100 text-neutral-900 font-semibold text-xs border border-neutral-300 flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="swords" class="w-3.5 h-3.5 text-blue-600"></i> Porównaj CP-SAT z SCIP (Pojedynek Solwerów)
           </button>
         </div>
 
       </div>
 
       <!-- KAFELEK TELEMETRII / KPI -->
-      <div id="metricsCard" class="bg-zinc-900/90 border border-zinc-800/90 rounded-2xl p-4 shadow-xl hidden">
-        <div class="flex items-center justify-between mb-3 border-b border-zinc-800/80 pb-2">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-            <i data-lucide="gauge" class="w-4 h-4 text-emerald-400"></i> Wskaźniki Optymalizacji (KPI)
+      <div id="metricsCard" class="bg-white border border-neutral-200 rounded-2xl p-4 shadow-sm hidden">
+        <div class="flex items-center justify-between mb-3 border-b border-neutral-200 pb-2">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-neutral-500 flex items-center gap-1.5">
+            <i data-lucide="gauge" class="w-4 h-4 text-black"></i> Wskaźniki Optymalizacji (KPI)
           </h3>
-          <span id="metricEngineBadge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">CP-SAT</span>
+          <span id="metricEngineBadge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-neutral-100 text-neutral-800 border border-neutral-300 font-semibold">CP-SAT</span>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
-          <div class="bg-zinc-950 p-2.5 rounded-xl border border-zinc-800">
-            <div class="text-[10px] text-zinc-500 uppercase">Status</div>
-            <div id="metricStatus" class="text-xs font-bold text-emerald-400 mt-0.5">OPTIMAL</div>
+          <div class="bg-neutral-50 p-2.5 rounded-xl border border-neutral-200">
+            <div class="text-[10px] text-neutral-500 uppercase">Status</div>
+            <div id="metricStatus" class="text-xs font-bold text-emerald-600 mt-0.5">OPTIMAL</div>
           </div>
-          <div class="bg-zinc-950 p-2.5 rounded-xl border border-zinc-800">
-            <div class="text-[10px] text-zinc-500 uppercase">Czas</div>
-            <div id="metricTime" class="text-xs font-bold text-zinc-200 mt-0.5 font-mono">24.5 ms</div>
+          <div class="bg-neutral-50 p-2.5 rounded-xl border border-neutral-200">
+            <div class="text-[10px] text-neutral-500 uppercase">Czas</div>
+            <div id="metricTime" class="text-xs font-bold text-neutral-900 mt-0.5 font-mono">24.5 ms</div>
           </div>
-          <div class="bg-zinc-950 p-2.5 rounded-xl border border-zinc-800">
-            <div class="text-[10px] text-zinc-500 uppercase">Norma KP</div>
-            <div id="metricNorm" class="text-xs font-bold text-zinc-200 mt-0.5 font-mono">80 h</div>
+          <div class="bg-neutral-50 p-2.5 rounded-xl border border-neutral-200">
+            <div class="text-[10px] text-neutral-500 uppercase">Norma KP</div>
+            <div id="metricNorm" class="text-xs font-bold text-neutral-900 mt-0.5 font-mono">80 h</div>
           </div>
-          <div class="bg-zinc-950 p-2.5 rounded-xl border border-zinc-800">
-            <div class="text-[10px] text-zinc-500 uppercase">Szac. Koszt</div>
-            <div id="metricCost" class="text-xs font-bold text-emerald-400 mt-0.5 font-mono">0 zł</div>
+          <div class="bg-neutral-50 p-2.5 rounded-xl border border-neutral-200">
+            <div class="text-[10px] text-neutral-500 uppercase">Szac. Koszt</div>
+            <div id="metricCost" class="text-xs font-bold text-neutral-950 mt-0.5 font-mono">0 zł</div>
           </div>
         </div>
       </div>
@@ -379,17 +366,17 @@
 
     <!-- PRAWY PANEL: MATRYCA KALENDARZA I TABELA HARMONOGRAMU (8/12 kolumn) -->
     <div class="lg:col-span-7 xl:col-span-8 flex flex-col gap-4">
-      <div class="bg-zinc-900/90 border border-zinc-800/90 rounded-2xl p-5 shadow-2xl flex flex-col min-h-[620px]">
-        
+      <div class="bg-white border border-neutral-200 rounded-2xl p-5 shadow-sm flex flex-col min-h-[620px]">
+
         <!-- Pasek tytułowy widoku grafiku -->
-        <div class="flex flex-wrap items-center justify-between pb-3.5 border-b border-zinc-800/80 gap-3">
+        <div class="flex flex-wrap items-center justify-between pb-3.5 border-b border-neutral-200 gap-3">
           <div>
-            <h2 class="text-base font-bold text-zinc-100 flex items-center gap-2">
-              <i data-lucide="layout-grid" class="w-5 h-5 text-emerald-400"></i>
+            <h2 class="text-base font-bold text-neutral-950 flex items-center gap-2">
+              <i data-lucide="layout-grid" class="w-5 h-5 text-black"></i>
               Interaktywny Kalendarz Harmonogramu
-              <span class="text-[11px] font-normal text-zinc-400 bg-zinc-800 px-2 py-0.5 rounded border border-zinc-700">Edycja: kliknij komórkę pracownika</span>
+              <span class="text-[11px] font-normal text-neutral-600 bg-neutral-100 px-2 py-0.5 rounded border border-neutral-200">Edycja: kliknij komórkę pracownika</span>
             </h2>
-            <p id="scheduleSubtitle" class="text-xs text-zinc-400 mt-0.5">
+            <p id="scheduleSubtitle" class="text-xs text-neutral-500 mt-0.5">
               Skonfiguruj parametry po lewej stronie i naciśnij przycisk optymalizacji.
             </p>
           </div>
@@ -404,12 +391,12 @@
 
         <!-- Obszar tabeli kalendarza -->
         <div class="flex-1 overflow-x-auto mt-3" id="tableContainer">
-          <div id="emptyState" class="h-96 flex flex-col items-center justify-center text-zinc-500">
-            <div class="w-16 h-16 rounded-2xl bg-zinc-850/60 border border-zinc-800 flex items-center justify-center mb-3">
-              <i data-lucide="calendar" class="w-8 h-8 stroke-[1.25] text-zinc-600"></i>
+          <div id="emptyState" class="h-96 flex flex-col items-center justify-center text-neutral-400">
+            <div class="w-16 h-16 rounded-2xl bg-neutral-100 border border-neutral-200 flex items-center justify-center mb-3">
+              <i data-lucide="calendar" class="w-8 h-8 stroke-[1.25] text-neutral-400"></i>
             </div>
-            <p class="text-sm font-semibold text-zinc-300">Brak aktywnego harmonogramu</p>
-            <p class="text-xs text-zinc-500 mt-1 max-w-sm text-center">Wybierz parametry, dostosuj pracowników lub załaduj preset i uruchom silnik solvera.</p>
+            <p class="text-sm font-semibold text-neutral-800">Brak aktywnego harmonogramu</p>
+            <p class="text-xs text-neutral-500 mt-1 max-w-sm text-center">Wybierz parametry, dostosuj pracowników lub załaduj preset i uruchom silnik solvera.</p>
           </div>
           <table id="scheduleTable" class="w-full border-collapse hidden text-left text-xs whitespace-nowrap">
             <!-- Dynamicznie generowany nagłówek, wiersze pracowników oraz sekcja Coverage -->
@@ -417,13 +404,13 @@
         </div>
 
         <!-- Stopka pomocnicza pod kalendarzem -->
-        <div class="mt-4 pt-3 border-t border-zinc-800/60 flex flex-wrap items-center justify-between text-[11px] text-zinc-400 gap-2">
+        <div class="mt-4 pt-3 border-t border-neutral-200 flex flex-wrap items-center justify-between text-[11px] text-neutral-500 gap-2">
           <div class="flex items-center gap-3">
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-emerald-500/20 border border-emerald-500"></span> Norma spełniona (100%)</span>
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-zinc-700/60 border border-zinc-500"></span> Niedobór normy</span>
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-amber-500/20 border border-amber-500"></span> Nadgodziny</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-emerald-100 border border-emerald-500"></span> Norma spełniona (100%)</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-neutral-200 border border-neutral-400"></span> Niedobór normy</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-amber-100 border border-amber-500"></span> Nadgodziny</span>
           </div>
-          <div class="text-zinc-500 font-mono text-[10px]">
+          <div class="text-neutral-500 font-mono text-[10px]">
             Art. 132 KP (11h dobowo) • Art. 133 KP (35h tygodniowo) • Art. 151.10 KP (Niedziela)
           </div>
         </div>
@@ -434,84 +421,84 @@
   </main>
 
   <!-- MODAL 1: POJEDYNEK SOLWERÓW (BENCHMARK CP-SAT VS SCIP) -->
-  <div id="benchmarkModal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-    <div class="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="p-4 border-b border-zinc-800 bg-zinc-950 flex items-center justify-between">
-        <h3 class="text-sm font-bold text-zinc-100 flex items-center gap-2">
-          <i data-lucide="swords" class="w-4 h-4 text-emerald-400"></i> Pojedynek Solverów: Google CP-SAT vs SCIP MILP
+  <div id="benchmarkModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+    <div class="bg-white border border-neutral-200 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-neutral-200 bg-neutral-50 flex items-center justify-between">
+        <h3 class="text-sm font-bold text-neutral-950 flex items-center gap-2">
+          <i data-lucide="swords" class="w-4 h-4 text-blue-600"></i> Pojedynek Solverów: Google CP-SAT vs SCIP MILP
         </h3>
-        <button onclick="closeBenchmarkModal()" class="text-zinc-400 hover:text-white p-1 rounded-lg">
+        <button onclick="closeBenchmarkModal()" class="text-neutral-500 hover:text-black p-1 rounded-lg">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-      <div class="p-5 flex-1 overflow-auto space-y-5 bg-[#0e0e12]">
-        
+      <div class="p-5 flex-1 overflow-auto space-y-5 bg-white">
+
         <!-- Porównanie kart Side-by-Side -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <!-- Karta CP-SAT -->
-          <div class="bg-zinc-900/90 border border-emerald-500/40 rounded-xl p-4 space-y-3 relative overflow-hidden">
-            <div class="flex items-center justify-between border-b border-zinc-800 pb-2">
+          <div class="bg-neutral-50 border border-blue-200 rounded-xl p-4 space-y-3 relative overflow-hidden">
+            <div class="flex items-center justify-between border-b border-neutral-200 pb-2">
               <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                <span class="font-bold text-sm text-zinc-100">Google OR-Tools CP-SAT</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                <span class="font-bold text-sm text-neutral-950">Google OR-Tools CP-SAT</span>
               </div>
-              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono">Constraint Prog.</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200 font-mono">Constraint Prog.</span>
             </div>
             <div class="space-y-2 text-xs">
-              <div class="flex justify-between"><span class="text-zinc-400">Czas rozwiązania:</span> <span id="benchCpsatTime" class="font-mono font-bold text-emerald-400">-</span></div>
-              <div class="flex justify-between"><span class="text-zinc-400">Status rozwiązania:</span> <span id="benchCpsatStatus" class="font-mono text-zinc-200">-</span></div>
-              <div class="flex justify-between"><span class="text-zinc-400">Wartość funkcji celu:</span> <span id="benchCpsatObj" class="font-mono text-zinc-200">-</span></div>
+              <div class="flex justify-between"><span class="text-neutral-500">Czas rozwiązania:</span> <span id="benchCpsatTime" class="font-mono font-bold text-blue-700">-</span></div>
+              <div class="flex justify-between"><span class="text-neutral-500">Status rozwiązania:</span> <span id="benchCpsatStatus" class="font-mono text-neutral-900 font-semibold">-</span></div>
+              <div class="flex justify-between"><span class="text-neutral-500">Wartość funkcji celu:</span> <span id="benchCpsatObj" class="font-mono text-neutral-900">-</span></div>
             </div>
           </div>
 
           <!-- Karta SCIP -->
-          <div class="bg-zinc-900/90 border border-zinc-700 rounded-xl p-4 space-y-3 relative overflow-hidden">
-            <div class="flex items-center justify-between border-b border-zinc-800 pb-2">
+          <div class="bg-neutral-50 border border-orange-200 rounded-xl p-4 space-y-3 relative overflow-hidden">
+            <div class="flex items-center justify-between border-b border-neutral-200 pb-2">
               <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-zinc-400"></span>
-                <span class="font-bold text-sm text-zinc-100">PySCIPOpt / SCIP</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>
+                <span class="font-bold text-sm text-neutral-950">PySCIPOpt / SCIP</span>
               </div>
-              <span class="text-[10px] px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 font-mono">MILP Branch & Cut</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-orange-50 text-orange-700 border border-orange-200 font-mono">MILP Branch & Cut</span>
             </div>
             <div class="space-y-2 text-xs">
-              <div class="flex justify-between"><span class="text-zinc-400">Czas rozwiązania:</span> <span id="benchScipTime" class="font-mono font-bold text-zinc-200">-</span></div>
-              <div class="flex justify-between"><span class="text-zinc-400">Status rozwiązania:</span> <span id="benchScipStatus" class="font-mono text-zinc-200">-</span></div>
-              <div class="flex justify-between"><span class="text-zinc-400">Wartość funkcji celu:</span> <span id="benchScipObj" class="font-mono text-zinc-200">-</span></div>
+              <div class="flex justify-between"><span class="text-neutral-500">Czas rozwiązania:</span> <span id="benchScipTime" class="font-mono font-bold text-orange-700">-</span></div>
+              <div class="flex justify-between"><span class="text-neutral-500">Status rozwiązania:</span> <span id="benchScipStatus" class="font-mono text-neutral-900 font-semibold">-</span></div>
+              <div class="flex justify-between"><span class="text-neutral-500">Wartość funkcji celu:</span> <span id="benchScipObj" class="font-mono text-neutral-900">-</span></div>
             </div>
           </div>
         </div>
 
         <!-- Podsumowanie Zwycięzcy i Przyspieszenia -->
-        <div class="bg-emerald-950/30 border border-emerald-700/50 p-3.5 rounded-xl flex items-center justify-between">
+        <div class="bg-emerald-50 border border-emerald-200 p-3.5 rounded-xl flex items-center justify-between">
           <div class="flex items-center gap-2.5">
-            <i data-lucide="trophy" class="w-5 h-5 text-emerald-400"></i>
+            <i data-lucide="trophy" class="w-5 h-5 text-amber-500"></i>
             <div>
-              <div class="text-xs text-zinc-400">Zwycięzca benchmarku:</div>
-              <div id="benchWinner" class="text-sm font-bold text-emerald-300">-</div>
+              <div class="text-xs text-neutral-600">Zwycięzca benchmarku:</div>
+              <div id="benchWinner" class="text-sm font-bold text-neutral-950">-</div>
             </div>
           </div>
           <div class="text-right">
-            <div class="text-xs text-zinc-400">Różnica prędkości:</div>
-            <div id="benchSpeedup" class="text-base font-bold text-emerald-400 font-mono">-</div>
+            <div class="text-xs text-neutral-600">Różnica prędkości:</div>
+            <div id="benchSpeedup" class="text-base font-bold text-emerald-700 font-mono">-</div>
           </div>
         </div>
 
         <!-- Generowany Kod Tabeli LaTeX (dla pracy magisterskiej) -->
         <div>
           <div class="flex items-center justify-between mb-1.5">
-            <span class="text-xs font-semibold text-zinc-300 flex items-center gap-1.5">
-              <i data-lucide="file-text" class="w-3.5 h-3.5 text-emerald-400"></i> Kod tabeli LaTeX (Do pracy dyplomowej):
+            <span class="text-xs font-semibold text-neutral-800 flex items-center gap-1.5">
+              <i data-lucide="file-text" class="w-3.5 h-3.5 text-neutral-900"></i> Kod tabeli LaTeX (Do pracy dyplomowej):
             </span>
-            <button onclick="copyLatexCode()" class="text-xs text-emerald-400 hover:text-emerald-300 font-medium">
+            <button onclick="copyLatexCode()" class="text-xs text-black hover:underline font-semibold">
               Kopiuj LaTeX
             </button>
           </div>
-          <pre id="latexCodePreview" class="bg-zinc-950 border border-zinc-800 p-3 rounded-xl text-[11px] text-zinc-300 overflow-x-auto leading-relaxed font-mono"></pre>
+          <pre id="latexCodePreview" class="bg-neutral-50 border border-neutral-200 p-3 rounded-xl text-[11px] text-neutral-800 overflow-x-auto leading-relaxed font-mono"></pre>
         </div>
 
       </div>
-      <div class="p-3 border-t border-zinc-800 bg-zinc-950 flex justify-end">
-        <button onclick="closeBenchmarkModal()" class="text-xs bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-4 py-2 rounded-xl transition">
+      <div class="p-3 border-t border-neutral-200 bg-neutral-50 flex justify-end">
+        <button onclick="closeBenchmarkModal()" class="text-xs bg-black hover:bg-neutral-800 text-white px-4 py-2 rounded-xl font-medium transition">
           Zamknij
         </button>
       </div>
@@ -519,36 +506,36 @@
   </div>
 
   <!-- MODAL 2: ANALIZA KOSZTOWA I DODATKI KP (Art. 151 KP) -->
-  <div id="costModal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-    <div class="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="p-4 border-b border-zinc-800 bg-zinc-950 flex items-center justify-between">
-        <h3 class="text-sm font-bold text-zinc-100 flex items-center gap-2">
-          <i data-lucide="badge-dollar-sign" class="w-4 h-4 text-emerald-400"></i> Kosztorys Płacowy Harmonogramu (Kodeks Pracy)
+  <div id="costModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+    <div class="bg-white border border-neutral-200 rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-neutral-200 bg-neutral-50 flex items-center justify-between">
+        <h3 class="text-sm font-bold text-neutral-950 flex items-center gap-2">
+          <i data-lucide="badge-dollar-sign" class="w-4 h-4 text-emerald-600"></i> Kosztorys Płacowy Harmonogramu (Kodeks Pracy)
         </h3>
-        <button onclick="closeCostModal()" class="text-zinc-400 hover:text-white p-1 rounded-lg">
+        <button onclick="closeCostModal()" class="text-neutral-500 hover:text-black p-1 rounded-lg">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-      <div class="p-5 flex-1 overflow-auto space-y-4 bg-[#0e0e12]">
-        
+      <div class="p-5 flex-1 overflow-auto space-y-4 bg-white">
+
         <div class="grid grid-cols-3 gap-3 text-center">
-          <div class="bg-zinc-950 p-3 rounded-xl border border-zinc-800">
-            <div class="text-[10px] text-zinc-500 uppercase">Wynagrodzenie Zasadnicze</div>
-            <div id="costBaseTotal" class="text-sm font-bold text-zinc-200 mt-1 font-mono">0 zł</div>
+          <div class="bg-neutral-50 p-3 rounded-xl border border-neutral-200">
+            <div class="text-[10px] text-neutral-500 uppercase">Wynagrodzenie Zasadnicze</div>
+            <div id="costBaseTotal" class="text-sm font-bold text-neutral-900 mt-1 font-mono">0 zł</div>
           </div>
-          <div class="bg-zinc-950 p-3 rounded-xl border border-zinc-800">
-            <div class="text-[10px] text-zinc-500 uppercase">Dodatki Nocne (20%)</div>
-            <div id="costNightTotal" class="text-sm font-bold text-emerald-400 mt-1 font-mono">0 zł</div>
+          <div class="bg-neutral-50 p-3 rounded-xl border border-neutral-200">
+            <div class="text-[10px] text-neutral-500 uppercase">Dodatki Nocne (20%)</div>
+            <div id="costNightTotal" class="text-sm font-bold text-indigo-600 mt-1 font-mono">0 zł</div>
           </div>
-          <div class="bg-zinc-950 p-3 rounded-xl border border-zinc-800">
-            <div class="text-[10px] text-zinc-500 uppercase">Łączny Koszt Płac</div>
-            <div id="costGrandTotal" class="text-base font-bold text-emerald-300 mt-0.5 font-mono">0 zł</div>
+          <div class="bg-neutral-950 p-3 rounded-xl border border-black">
+            <div class="text-[10px] text-neutral-400 uppercase">Łączny Koszt Płac</div>
+            <div id="costGrandTotal" class="text-base font-bold text-white mt-0.5 font-mono">0 zł</div>
           </div>
         </div>
 
-        <div class="border border-zinc-800 rounded-xl overflow-hidden text-xs">
+        <div class="border border-neutral-200 rounded-xl overflow-hidden text-xs">
           <table class="w-full text-left">
-            <thead class="bg-zinc-950 text-zinc-400 border-b border-zinc-800 text-[10px] uppercase">
+            <thead class="bg-neutral-50 text-neutral-500 border-b border-neutral-200 text-[10px] uppercase">
               <tr>
                 <th class="p-2.5">Pracownik</th>
                 <th class="p-2.5 text-center">Godziny</th>
@@ -557,15 +544,15 @@
                 <th class="p-2.5 text-right">Razem</th>
               </tr>
             </thead>
-            <tbody id="costTableBody" class="divide-y divide-zinc-800/60 bg-zinc-900/40">
+            <tbody id="costTableBody" class="divide-y divide-neutral-200 bg-white">
               <!-- Renderowane dynamicznie -->
             </tbody>
           </table>
         </div>
 
       </div>
-      <div class="p-3 border-t border-zinc-800 bg-zinc-950 flex justify-end">
-        <button onclick="closeCostModal()" class="text-xs bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-4 py-2 rounded-xl transition">
+      <div class="p-3 border-t border-neutral-200 bg-neutral-50 flex justify-end">
+        <button onclick="closeCostModal()" class="text-xs bg-black hover:bg-neutral-800 text-white px-4 py-2 rounded-xl font-medium transition">
           Zamknij
         </button>
       </div>
@@ -573,46 +560,46 @@
   </div>
 
   <!-- MODAL 3: RĘCZNA EDYCJA ZMIANY W KOMÓRCE -->
-  <div id="overrideModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-    <div class="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-sm w-full p-4 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-zinc-800 pb-2">
-        <h4 class="text-xs font-bold text-zinc-200 flex items-center gap-1.5">
-          <i data-lucide="edit-3" class="w-3.5 h-3.5 text-emerald-400"></i> Ręczna Zmiana w Grafiku
+  <div id="overrideModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+    <div class="bg-white border border-neutral-200 rounded-2xl max-w-sm w-full p-4 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-neutral-200 pb-2">
+        <h4 class="text-xs font-bold text-neutral-950 flex items-center gap-1.5">
+          <i data-lucide="edit-3" class="w-3.5 h-3.5 text-black"></i> Ręczna Zmiana w Grafiku
         </h4>
-        <button onclick="closeOverrideModal()" class="text-zinc-500 hover:text-white">✕</button>
+        <button onclick="closeOverrideModal()" class="text-neutral-500 hover:text-black">✕</button>
       </div>
       <div class="text-xs space-y-2">
-        <div id="overrideTargetInfo" class="text-zinc-400"></div>
+        <div id="overrideTargetInfo" class="text-neutral-600"></div>
         <div>
-          <label class="text-[11px] text-zinc-400 block mb-1">Wybierz przypisanie:</label>
-          <select id="overrideShiftSelect" class="w-full bg-zinc-950 border border-zinc-700 rounded-lg p-2 text-zinc-200 text-xs focus:outline-none focus:border-emerald-500">
+          <label class="text-[11px] text-neutral-500 block mb-1">Wybierz przypisanie:</label>
+          <select id="overrideShiftSelect" class="w-full bg-white border border-neutral-300 rounded-lg p-2 text-neutral-900 text-xs focus:outline-none focus:border-black">
             <!-- Wypełniane dynamicznie -->
           </select>
         </div>
       </div>
-      <div class="flex justify-end gap-2 pt-2 border-t border-zinc-800">
-        <button onclick="closeOverrideModal()" class="text-xs px-3 py-1.5 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700">Anuluj</button>
-        <button onclick="applyCellOverride()" class="text-xs px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-zinc-950 font-bold">Zapisz Zmianę</button>
+      <div class="flex justify-end gap-2 pt-2 border-t border-neutral-200">
+        <button onclick="closeOverrideModal()" class="text-xs px-3 py-1.5 rounded-lg bg-neutral-100 text-neutral-700 hover:bg-neutral-200">Anuluj</button>
+        <button onclick="applyCellOverride()" class="text-xs px-3.5 py-1.5 rounded-lg bg-black hover:bg-neutral-800 text-white font-semibold">Zapisz Zmianę</button>
       </div>
     </div>
   </div>
 
   <!-- MODAL 4: PODGLĄD JSON PAYLOAD -->
-  <div id="jsonModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-    <div class="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl">
-      <div class="p-4 border-b border-zinc-800 flex items-center justify-between">
-        <h3 class="text-sm font-bold text-zinc-100 flex items-center gap-2">
-          <i data-lucide="file-code" class="w-4 h-4 text-emerald-400"></i> Aktualny Payload JSON (Wysyłany do Solvera)
+  <div id="jsonModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+    <div class="bg-white border border-neutral-200 rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-neutral-200 bg-neutral-50 flex items-center justify-between">
+        <h3 class="text-sm font-bold text-neutral-950 flex items-center gap-2">
+          <i data-lucide="file-code" class="w-4 h-4 text-black"></i> Aktualny Payload JSON (Wysyłany do Solvera)
         </h3>
-        <button onclick="closeJsonModal()" class="text-zinc-400 hover:text-white p-1 rounded-lg">
+        <button onclick="closeJsonModal()" class="text-neutral-500 hover:text-black p-1 rounded-lg">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-      <div class="p-4 flex-1 overflow-auto bg-zinc-950">
-        <pre id="jsonPreview" class="text-xs text-emerald-300 leading-relaxed font-mono"></pre>
+      <div class="p-4 flex-1 overflow-auto bg-neutral-50">
+        <pre id="jsonPreview" class="text-xs text-neutral-900 leading-relaxed font-mono"></pre>
       </div>
-      <div class="p-3 border-t border-zinc-800 flex justify-end">
-        <button onclick="copyJsonPayload()" class="text-xs bg-emerald-600 hover:bg-emerald-500 text-zinc-950 font-bold px-4 py-2 rounded-xl transition">
+      <div class="p-3 border-t border-neutral-200 bg-white flex justify-end">
+        <button onclick="copyJsonPayload()" class="text-xs bg-black hover:bg-neutral-800 text-white font-semibold px-4 py-2 rounded-xl transition">
           Kopiuj JSON
         </button>
       </div>
@@ -630,12 +617,12 @@
     let currentPayload = null;
     let overrideTarget = null; // { empId, dayIdx }
 
-    // Paleta kolorów zmian dopasowana do stylistyki Dark Modern & Emerald
+    // Paleta kolorów zmian (czytelne, pastelowe akcenty na białym tle)
     const SHIFT_THEMES = [
-      { bg: 'bg-emerald-950/60', text: 'text-emerald-300', border: 'border-emerald-600/50', badge: 'bg-emerald-500' },
-      { bg: 'bg-teal-950/60', text: 'text-teal-300', border: 'border-teal-600/50', badge: 'bg-teal-500' },
-      { bg: 'bg-zinc-800/80', text: 'text-zinc-200', border: 'border-zinc-600/60', badge: 'bg-zinc-400' },
-      { bg: 'bg-emerald-900/30', text: 'text-emerald-400', border: 'border-emerald-500/40', badge: 'bg-emerald-400' }
+      { bg: 'bg-blue-50', text: 'text-blue-700', border: 'border-blue-200', badge: 'bg-blue-600' },
+      { bg: 'bg-amber-50', text: 'text-amber-800', border: 'border-amber-200', badge: 'bg-amber-500' },
+      { bg: 'bg-indigo-50', text: 'text-indigo-700', border: 'border-indigo-200', badge: 'bg-indigo-600' },
+      { bg: 'bg-violet-50', text: 'text-violet-700', border: 'border-violet-200', badge: 'bg-violet-600' }
     ];
 
     // Prekonfigurowane scenariusze
@@ -674,12 +661,12 @@
           { id: 1, name: "Noc (12h)", start_hour: 18, duration_hours: 12, demand: 1 }
         ],
         employees: [
-          { id: 0, name: "Kamil Bednarek", contract_fte: 1.0, skills: ["ochrona"], disallowed_shift_ids: [], vacation_days: [] },
+          { id: 0, name: "Kamil Kaczmarek", contract_fte: 1.0, skills: ["ochrona"], disallowed_shift_ids: [], vacation_days: [] },
           { id: 1, name: "Monika Lis", contract_fte: 1.0, skills: ["ochrona"], disallowed_shift_ids: [], vacation_days: [] },
           { id: 2, name: "Damian Król", contract_fte: 1.0, skills: ["ochrona"], disallowed_shift_ids: [], vacation_days: [] },
-          { id: 3, name: "Grzegorz Braun", contract_fte: 1.0, skills: ["ochrona"], disallowed_shift_ids: [], vacation_days: [] },
+          { id: 3, name: "Grzegorz Mazur", contract_fte: 1.0, skills: ["ochrona"], disallowed_shift_ids: [], vacation_days: [] },
           { id: 4, name: "Karolina Woźniak", contract_fte: 1.0, skills: ["ochrona"], disallowed_shift_ids: [], vacation_days: [] },
-          { id: 5, name: "Szymon Majewski", contract_fte: 1.0, skills: ["ochrona"], disallowed_shift_ids: [], vacation_days: [] }
+          { id: 5, name: "Szymon Piotrowski", contract_fte: 1.0, skills: ["ochrona"], disallowed_shift_ids: [], vacation_days: [] }
         ],
         skillDemand: [],
         closedDays: [],
@@ -713,12 +700,12 @@
       document.querySelectorAll('.tab-pane').forEach(el => el.classList.add('hidden'));
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.classList.remove('tab-active');
-        btn.classList.add('text-zinc-400');
+        btn.classList.add('text-neutral-500');
       });
       document.getElementById(tabId).classList.remove('hidden');
       const activeBtn = document.getElementById('btn-' + tabId);
       activeBtn.classList.add('tab-active');
-      activeBtn.classList.remove('text-zinc-400');
+      activeBtn.classList.remove('text-neutral-500');
       lucide.createIcons();
     }
 
@@ -745,6 +732,12 @@
       renderEmployeesUI();
       renderShiftsUI();
       renderSkillDemandUI();
+      const shiftSysSelect = document.getElementById('shiftSystemPreset');
+      if (shiftSysSelect) {
+        if (currentShifts.length === 2 && currentShifts[0].duration_hours === 12) shiftSysSelect.value = '2x12';
+        else if (currentShifts.length === 1) shiftSysSelect.value = '1x8';
+        else shiftSysSelect.value = '3x8';
+      }
       document.getElementById('scenarioPreset').value = key;
     }
 
@@ -775,16 +768,21 @@
       tbody.innerHTML = '';
       currentShifts.forEach((s, idx) => {
         tbody.innerHTML += `
-          <tr class="hover:bg-zinc-800/40 transition">
-            <td class="p-2 font-mono text-emerald-400 font-semibold">${s.id}</td>
-            <td class="p-2"><input type="text" value="${s.name}" onchange="currentShifts[${idx}].name=this.value; markCustom();" class="bg-zinc-950 border border-zinc-700/80 px-2 py-1 rounded w-28 text-zinc-200 focus:outline-none focus:border-emerald-500"></td>
-            <td class="p-2"><input type="number" min="0" max="23" value="${s.start_hour}" onchange="currentShifts[${idx}].start_hour=parseInt(this.value); markCustom();" class="bg-zinc-950 border border-zinc-700/80 px-1.5 py-1 rounded w-14 text-center text-zinc-200 focus:outline-none focus:border-emerald-500"> h</td>
-            <td class="p-2"><input type="number" min="1" max="24" value="${s.duration_hours}" onchange="currentShifts[${idx}].duration_hours=parseInt(this.value); markCustom();" class="bg-zinc-950 border border-zinc-700/80 px-1.5 py-1 rounded w-14 text-center text-zinc-200 focus:outline-none focus:border-emerald-500"> h</td>
-            <td class="p-2"><input type="number" min="0" max="20" value="${s.demand || 1}" onchange="currentShifts[${idx}].demand=parseInt(this.value); markCustom();" class="bg-zinc-950 border border-zinc-700/80 px-1.5 py-1 rounded w-14 text-center text-emerald-400 font-bold focus:outline-none focus:border-emerald-500 font-mono"></td>
+          <tr class="hover:bg-neutral-50 transition">
+            <td class="p-2 font-mono text-black font-semibold">${s.id}</td>
+            <td class="p-2"><input type="text" value="${s.name}" onchange="currentShifts[${idx}].name=this.value; markCustom();" class="bg-white border border-neutral-300 px-2 py-1 rounded w-28 text-neutral-900 focus:outline-none focus:border-black"></td>
+            <td class="p-2"><input type="number" min="0" max="23" value="${s.start_hour}" onchange="currentShifts[${idx}].start_hour=parseInt(this.value); markCustom();" class="bg-white border border-neutral-300 px-1.5 py-1 rounded w-14 text-center text-neutral-900 focus:outline-none focus:border-black"> h</td>
+            <td class="p-2"><input type="number" min="1" max="24" value="${s.duration_hours}" onchange="currentShifts[${idx}].duration_hours=parseInt(this.value); markCustom();" class="bg-white border border-neutral-300 px-1.5 py-1 rounded w-14 text-center text-neutral-900 focus:outline-none focus:border-black"> h</td>
+            <td class="p-2"><input type="number" min="0" max="20" value="${s.demand || 1}" onchange="currentShifts[${idx}].demand=parseInt(this.value); markCustom();" class="bg-white border border-neutral-300 px-1.5 py-1 rounded w-14 text-center text-black font-bold focus:outline-none focus:border-black font-mono"></td>
           </tr>
         `;
       });
       lucide.createIcons();
+    }
+
+    function getNightShiftId() {
+      const nightShift = currentShifts.find(s => s.name.toLowerCase().includes('noc') || s.start_hour >= 18);
+      return nightShift ? nightShift.id : 2;
     }
 
     // Renderowanie Listy Pracowników
@@ -792,40 +790,41 @@
       const container = document.getElementById('employeesList');
       container.innerHTML = '';
       document.getElementById('empCountBadge').textContent = currentEmployees.length;
+      const nightShiftId = getNightShiftId();
 
       currentEmployees.forEach((emp, idx) => {
         const skillsStr = (emp.skills || []).join(', ');
         const vacationStr = (emp.vacation_days || []).join(', ');
-        const isNightBanned = (emp.disallowed_shift_ids || []).includes(2);
+        const isNightBanned = (emp.disallowed_shift_ids || []).includes(nightShiftId);
 
         container.innerHTML += `
-          <div class="bg-zinc-950/80 border border-zinc-800 p-2.5 rounded-xl text-xs space-y-2 hover:border-zinc-700 transition">
+          <div class="bg-neutral-50 border border-neutral-200 p-2.5 rounded-xl text-xs space-y-2 hover:border-neutral-400 transition">
             <div class="flex items-center justify-between gap-2">
-              <input type="text" value="${emp.name}" onchange="currentEmployees[${idx}].name=this.value; markCustom();" placeholder="Imię pracownika" class="font-semibold text-zinc-200 bg-transparent border-b border-zinc-800 focus:border-emerald-500 focus:outline-none flex-1">
-              <button onclick="removeEmployee(${idx})" class="text-zinc-500 hover:text-rose-400 p-1 transition">
+              <input type="text" value="${emp.name}" onchange="currentEmployees[${idx}].name=this.value; markCustom();" placeholder="Imię pracownika" class="font-semibold text-neutral-900 bg-transparent border-b border-neutral-200 focus:border-black focus:outline-none flex-1">
+              <button onclick="removeEmployee(${idx})" class="text-neutral-400 hover:text-rose-600 p-1 transition">
                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
               </button>
             </div>
             <div class="grid grid-cols-2 gap-2 text-[11px]">
               <div>
-                <label class="text-zinc-400 block mb-0.5">Wymiar etatu (FTE):</label>
-                <input type="number" step="0.25" min="0.25" max="1.0" value="${emp.contract_fte}" onchange="currentEmployees[${idx}].contract_fte=parseFloat(this.value); markCustom();" class="w-full bg-zinc-900 border border-zinc-700/80 rounded px-1.5 py-0.5 text-zinc-200 focus:outline-none focus:border-emerald-500 font-mono">
+                <label class="text-neutral-500 block mb-0.5">Wymiar etatu (FTE):</label>
+                <input type="number" step="0.25" min="0.25" max="1.0" value="${emp.contract_fte}" onchange="currentEmployees[${idx}].contract_fte=parseFloat(this.value); markCustom();" class="w-full bg-white border border-neutral-300 rounded px-1.5 py-0.5 text-neutral-900 focus:outline-none focus:border-black font-mono">
               </div>
               <div>
-                <label class="text-zinc-400 block mb-0.5">Zakaz nocek (KP):</label>
-                <select onchange="toggleNightBan(${idx}, this.value)" class="w-full bg-zinc-900 border border-zinc-700/80 rounded px-1.5 py-0.5 text-zinc-200 focus:outline-none focus:border-emerald-500">
+                <label class="text-neutral-500 block mb-0.5">Zakaz nocek (KP):</label>
+                <select onchange="toggleNightBan(${idx}, this.value)" class="w-full bg-white border border-neutral-300 rounded px-1.5 py-0.5 text-neutral-900 focus:outline-none focus:border-black">
                   <option value="0" ${!isNightBanned ? 'selected' : ''}>Dozwolone</option>
                   <option value="1" ${isNightBanned ? 'selected' : ''}>🚫 Zakaz (Art. 178 KP)</option>
                 </select>
               </div>
             </div>
             <div>
-              <label class="text-[10px] text-zinc-400 block">Kwalifikacje (oddziel przecinkiem):</label>
-              <input type="text" value="${skillsStr}" onchange="updateEmployeeSkills(${idx}, this.value)" placeholder="np. kierownik, pierwsza_pomoc, udt" class="w-full bg-zinc-900 border border-zinc-700/80 rounded px-2 py-0.5 text-zinc-300 text-[11px] focus:outline-none focus:border-emerald-500">
+              <label class="text-[10px] text-neutral-500 block">Kwalifikacje (oddziel przecinkiem):</label>
+              <input type="text" value="${skillsStr}" onchange="updateEmployeeSkills(${idx}, this.value)" placeholder="np. kierownik, pierwsza_pomoc, udt" class="w-full bg-white border border-neutral-300 rounded px-2 py-0.5 text-neutral-800 text-[11px] focus:outline-none focus:border-black">
             </div>
             <div>
-              <label class="text-[10px] text-zinc-400 block">Urlop (daty RRRR-MM-DD po przecinku):</label>
-              <input type="text" value="${vacationStr}" onchange="updateEmployeeVacation(${idx}, this.value)" placeholder="np. 2026-11-05, 2026-11-06" class="w-full bg-zinc-900 border border-zinc-700/80 rounded px-2 py-0.5 text-zinc-300 text-[11px] focus:outline-none focus:border-emerald-500">
+              <label class="text-[10px] text-neutral-500 block">Urlop (daty RRRR-MM-DD po przecinku):</label>
+              <input type="text" value="${vacationStr}" onchange="updateEmployeeVacation(${idx}, this.value)" placeholder="np. 2026-11-05, 2026-11-06" class="w-full bg-white border border-neutral-300 rounded px-2 py-0.5 text-neutral-800 text-[11px] focus:outline-none focus:border-black">
             </div>
           </div>
         `;
@@ -855,8 +854,9 @@
 
     function toggleNightBan(idx, val) {
       markCustom();
+      const nightShiftId = getNightShiftId();
       if (val === "1") {
-        currentEmployees[idx].disallowed_shift_ids = [2];
+        currentEmployees[idx].disallowed_shift_ids = [nightShiftId];
       } else {
         currentEmployees[idx].disallowed_shift_ids = [];
       }
@@ -877,19 +877,19 @@
       const container = document.getElementById('skillDemandList');
       container.innerHTML = '';
       if (currentSkillDemand.length === 0) {
-        container.innerHTML = '<div class="text-[11px] text-zinc-500 italic">Brak dodatkowych ograniczeń ról.</div>';
+        container.innerHTML = '<div class="text-[11px] text-neutral-400 italic">Brak dodatkowych ograniczeń ról.</div>';
         return;
       }
       currentSkillDemand.forEach((item, idx) => {
         container.innerHTML += `
-          <div class="flex items-center gap-1.5 bg-zinc-950 p-1.5 rounded-lg border border-zinc-800">
-            <span class="text-zinc-400 text-[11px]">Zmiana ID:</span>
-            <input type="number" min="0" max="5" value="${item.shiftId}" onchange="currentSkillDemand[${idx}].shiftId=parseInt(this.value); markCustom();" class="w-12 bg-zinc-900 border border-zinc-700 px-1 py-0.5 rounded text-center font-mono">
-            <span class="text-zinc-400 text-[11px]">Rola:</span>
-            <input type="text" value="${item.skill}" onchange="currentSkillDemand[${idx}].skill=this.value; markCustom();" class="flex-1 bg-zinc-900 border border-zinc-700 px-2 py-0.5 rounded text-emerald-400 font-medium">
-            <span class="text-zinc-400 text-[11px]">Min:</span>
-            <input type="number" min="1" max="10" value="${item.count}" onchange="currentSkillDemand[${idx}].count=parseInt(this.value); markCustom();" class="w-12 bg-zinc-900 border border-zinc-700 px-1 py-0.5 rounded text-center font-bold font-mono">
-            <button onclick="removeSkillDemand(${idx})" class="text-zinc-500 hover:text-rose-400 px-1">✕</button>
+          <div class="flex items-center gap-1.5 bg-neutral-50 p-1.5 rounded-lg border border-neutral-200">
+            <span class="text-neutral-500 text-[11px]">Zmiana ID:</span>
+            <input type="number" min="0" max="5" value="${item.shiftId}" onchange="currentSkillDemand[${idx}].shiftId=parseInt(this.value); markCustom();" class="w-12 bg-white border border-neutral-300 px-1 py-0.5 rounded text-center font-mono text-neutral-900">
+            <span class="text-neutral-500 text-[11px]">Rola:</span>
+            <input type="text" value="${item.skill}" onchange="currentSkillDemand[${idx}].skill=this.value; markCustom();" class="flex-1 bg-white border border-neutral-300 px-2 py-0.5 rounded text-blue-700 font-medium">
+            <span class="text-neutral-500 text-[11px]">Min:</span>
+            <input type="number" min="1" max="10" value="${item.count}" onchange="currentSkillDemand[${idx}].count=parseInt(this.value); markCustom();" class="w-12 bg-white border border-neutral-300 px-1 py-0.5 rounded text-center font-bold font-mono text-neutral-900">
+            <button onclick="removeSkillDemand(${idx})" class="text-neutral-400 hover:text-rose-600 px-1">✕</button>
           </div>
         `;
       });
@@ -995,7 +995,7 @@
 
       btn.disabled = true;
       btnText.textContent = "Solver oblicza optymalny grafik...";
-      btnIcon.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin text-zinc-950"></i>`;
+      btnIcon.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin text-white"></i>`;
       lucide.createIcons();
 
       try {
@@ -1018,7 +1018,7 @@
       } finally {
         btn.disabled = false;
         btnText.textContent = "Uruchom Optymalizację Grafiku";
-        btnIcon.innerHTML = `<i data-lucide="play" class="w-4 h-4 fill-zinc-950"></i>`;
+        btnIcon.innerHTML = `<i data-lucide="play" class="w-4 h-4 fill-white"></i>`;
         lucide.createIcons();
       }
     }
@@ -1044,7 +1044,7 @@
         }
 
         const data = await res.json();
-        
+
         // Wypełnij Modal Benchmarku
         document.getElementById('benchCpsatTime').textContent = `${(data.cpsat_time_seconds * 1000).toFixed(1)} ms (${data.cpsat_time_seconds.toFixed(4)} s)`;
         document.getElementById('benchCpsatStatus').textContent = data.cpsat_result.status;
@@ -1054,8 +1054,11 @@
         document.getElementById('benchScipStatus').textContent = data.scip_result.status;
         document.getElementById('benchScipObj').textContent = data.scip_result.objective_value !== null ? data.scip_result.objective_value : '0.0';
 
+        const tCpsat = Math.max(data.cpsat_time_seconds, 0.0001);
+        const tScip = Math.max(data.scip_time_seconds, 0.0001);
+        const winnerSpeedup = (tCpsat <= tScip ? tScip / tCpsat : tCpsat / tScip).toFixed(2);
         document.getElementById('benchWinner').textContent = data.winner;
-        document.getElementById('benchSpeedup').textContent = `${data.speedup_ratio}x szybciej`;
+        document.getElementById('benchSpeedup').textContent = `${winnerSpeedup}x szybciej`;
         document.getElementById('latexCodePreview').textContent = data.latex_table_code;
 
         document.getElementById('benchmarkModal').classList.remove('hidden');
@@ -1064,7 +1067,7 @@
         alert("Błąd benchmarku: " + e.message);
       } finally {
         benchBtn.disabled = false;
-        benchBtn.innerHTML = `<i data-lucide="zap" class="w-3.5 h-3.5 text-emerald-400 fill-emerald-400"></i> Pojedynek CP-SAT vs SCIP`;
+        benchBtn.innerHTML = `<i data-lucide="zap" class="w-3.5 h-3.5 text-amber-500 fill-amber-500"></i> Pojedynek CP-SAT vs SCIP`;
         lucide.createIcons();
       }
     }
@@ -1147,12 +1150,12 @@
       tbody.innerHTML = '';
       costs.empBreakdown.forEach(row => {
         tbody.innerHTML += `
-          <tr class="hover:bg-zinc-800/30">
-            <td class="p-2.5 font-semibold text-zinc-200">${row.name}</td>
-            <td class="p-2.5 text-center font-mono">${row.hours} h</td>
-            <td class="p-2.5 text-center font-mono text-emerald-400 font-bold">${row.nightHours} h</td>
-            <td class="p-2.5 text-right font-mono text-zinc-300">${row.nightBonus.toFixed(2)} zł</td>
-            <td class="p-2.5 text-right font-mono font-bold text-emerald-300">${row.total.toFixed(2)} zł</td>
+          <tr class="hover:bg-neutral-50">
+            <td class="p-2.5 font-semibold text-neutral-900">${row.name}</td>
+            <td class="p-2.5 text-center font-mono text-neutral-800">${row.hours} h</td>
+            <td class="p-2.5 text-center font-mono text-indigo-600 font-bold">${row.nightHours} h</td>
+            <td class="p-2.5 text-right font-mono text-neutral-600">${row.nightBonus.toFixed(2)} zł</td>
+            <td class="p-2.5 text-right font-mono font-bold text-neutral-950">${row.total.toFixed(2)} zł</td>
           </tr>
         `;
       });
@@ -1175,8 +1178,8 @@
       const currentShiftId = currentResult.schedule[`emp_${empId}_day_${dayIdx}`];
 
       document.getElementById('overrideTargetInfo').innerHTML = `
-        Pracownik: <strong class="text-zinc-200">${emp ? emp.name : empId}</strong><br>
-        Data: <strong class="text-zinc-200">${dateStr} (Dzień ${dayIdx + 1})</strong>
+        Pracownik: <strong class="text-neutral-950">${emp ? emp.name : empId}</strong><br>
+        Data: <strong class="text-neutral-950">${dateStr} (Dzień ${dayIdx + 1})</strong>
       `;
 
       const sel = document.getElementById('overrideShiftSelect');
@@ -1240,12 +1243,18 @@
       const costs = calculateCosts(result, payload);
       document.getElementById('metricsCard').classList.remove('hidden');
       document.getElementById('metricEngineBadge').textContent = result.solver_name;
-      document.getElementById('metricStatus').textContent = result.status;
+      const statusEl = document.getElementById('metricStatus');
+      statusEl.textContent = result.status;
+      statusEl.className = 'text-xs font-bold mt-0.5 ' + (
+        result.status === 'OPTIMAL' || result.status === 'FEASIBLE'
+          ? 'text-emerald-600'
+          : (result.status === 'INFEASIBLE' || result.status === 'ERROR' ? 'text-rose-600' : 'text-amber-600')
+      );
       document.getElementById('metricTime').textContent = `${(result.solve_time_seconds * 1000).toFixed(1)} ms`;
       document.getElementById('metricNorm').textContent = `${result.calculated_work_norm_hours || '-'} h`;
       document.getElementById('metricCost').textContent = `${Math.round(costs.grandTotal)} zł`;
 
-      document.getElementById('scheduleSubtitle').textContent = 
+      document.getElementById('scheduleSubtitle').textContent =
         `Grafik wygenerowany dla ${payload.employees.length} pracowników na okres od ${result.calendar_dates[0]} do ${result.calendar_dates[result.calendar_dates.length - 1]} (${result.calendar_dates.length} dni) | Algorytm: ${result.solver_name}`;
 
       // 2. Legenda zmian
@@ -1262,18 +1271,18 @@
         `;
       });
       legendDiv.innerHTML += `
-        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium border bg-emerald-950/40 text-emerald-300 border-emerald-700/60">
+        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium border bg-emerald-50 text-emerald-700 border-emerald-200">
           U (Urlop)
         </span>
-        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium border bg-rose-950/30 text-rose-300 border-rose-800/60">
+        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium border bg-rose-50 text-rose-700 border-rose-200">
           ZAMKNIĘTE
         </span>
       `;
 
       // 3. Budowa nagłówka tabeli
       const plDays = ["Nd", "Pn", "Wt", "Śr", "Cz", "Pt", "Sb"];
-      let html = '<thead><tr class="border-b border-zinc-800 text-[11px] uppercase tracking-wider text-zinc-400 bg-zinc-950/80 sticky top-0 z-20">';
-      html += '<th class="py-3 px-3 font-semibold w-56 sticky left-0 bg-zinc-950 z-30">Pracownik & Rola</th>';
+      let html = '<thead><tr class="border-b border-neutral-200 text-[11px] uppercase tracking-wider text-neutral-500 bg-neutral-50 sticky top-0 z-20">';
+      html += '<th class="py-3 px-3 font-semibold w-56 sticky left-0 bg-neutral-50 z-30 text-neutral-800 border-r border-neutral-200">Pracownik & Rola</th>';
 
       result.calendar_dates.forEach((dStr) => {
         const dt = new Date(dStr + "T00:00:00");
@@ -1284,25 +1293,25 @@
         const isHoliday = result.holidays && result.holidays.includes(dStr);
 
         let cellBg = '';
-        if (isClosed) cellBg = 'bg-rose-950/30 text-rose-300';
-        else if (isHoliday) cellBg = 'bg-amber-950/30 text-amber-300';
-        else if (isSun) cellBg = 'bg-zinc-850 text-zinc-300';
-        else if (isSat) cellBg = 'bg-zinc-900 text-zinc-400';
+        if (isClosed) cellBg = 'bg-rose-50 text-rose-700';
+        else if (isHoliday) cellBg = 'bg-amber-50 text-amber-800';
+        else if (isSun) cellBg = 'bg-neutral-100 text-neutral-700';
+        else if (isSat) cellBg = 'bg-neutral-100/60 text-neutral-600';
 
         html += `
-          <th class="py-2 px-1 text-center min-w-[42px] border-l border-zinc-800/80 ${cellBg}">
-            <div class="text-[10px] opacity-75 font-medium">${wd}</div>
-            <div class="text-xs font-bold font-mono">${dt.getDate()}</div>
+          <th class="py-2 px-1 text-center min-w-[42px] border-l border-neutral-200 ${cellBg}">
+            <div class="text-[10px] opacity-80 font-medium">${wd}</div>
+            <div class="text-xs font-bold font-mono text-neutral-900">${dt.getDate()}</div>
           </th>
         `;
       });
 
-      html += '<th class="py-3 px-3 font-semibold text-center w-28 border-l border-zinc-800">Godziny</th>';
-      html += '<th class="py-3 px-3 font-semibold text-center w-24 border-l border-zinc-800">Bilans KP</th>';
+      html += '<th class="py-3 px-3 font-semibold text-center w-28 border-l border-neutral-200 text-neutral-800">Godziny</th>';
+      html += '<th class="py-3 px-3 font-semibold text-center w-24 border-l border-neutral-200 text-neutral-800">Bilans KP</th>';
       html += '</tr></thead>';
 
       // 4. Wiersze pracowników
-      html += '<tbody class="divide-y divide-zinc-800/60">';
+      html += '<tbody class="divide-y divide-neutral-200">';
 
       payload.employees.forEach((emp) => {
         const assignedH = result.assigned_hours[`emp_${emp.id}`] || 0;
@@ -1310,16 +1319,16 @@
         const empNorm = Math.floor(baseNorm * emp.contract_fte);
         const diff = assignedH - empNorm;
 
-        html += '<tr class="hover:bg-zinc-850/40 transition-colors group">';
-        
+        html += '<tr class="hover:bg-neutral-50 transition-colors group">';
+
         // Kolumna Pracownika (sticky z lewej)
         html += `
-          <td class="py-2.5 px-3 sticky left-0 bg-zinc-900 group-hover:bg-zinc-850 z-10 border-r border-zinc-800/80">
-            <div class="font-semibold text-zinc-200 text-xs">${emp.name || `Pracownik ${emp.id}`}</div>
+          <td class="py-2.5 px-3 sticky left-0 bg-white group-hover:bg-neutral-50 z-10 border-r border-neutral-200">
+            <div class="font-semibold text-neutral-900 text-xs">${emp.name || `Pracownik ${emp.id}`}</div>
             <div class="flex items-center gap-1.5 mt-1 flex-wrap">
-              <span class="text-[10px] bg-zinc-800 text-zinc-300 px-1.5 py-0.2 rounded border border-zinc-700 font-mono">FTE: ${emp.contract_fte}</span>
-              ${(emp.skills || []).map(s => `<span class="text-[10px] bg-emerald-950/60 text-emerald-400 px-1.5 py-0.2 rounded border border-emerald-800/50">${s}</span>`).join('')}
-              ${(emp.disallowed_shift_ids || []).length > 0 ? `<span class="text-[10px] bg-zinc-800 text-zinc-400 px-1.5 py-0.2 rounded border border-zinc-700">🚫 noce</span>` : ''}
+              <span class="text-[10px] bg-neutral-100 text-neutral-700 px-1.5 py-0.2 rounded border border-neutral-200 font-mono">FTE: ${emp.contract_fte}</span>
+              ${(emp.skills || []).map(s => `<span class="text-[10px] bg-blue-50 text-blue-700 px-1.5 py-0.2 rounded border border-blue-200">${s}</span>`).join('')}
+              ${(emp.disallowed_shift_ids || []).length > 0 ? `<span class="text-[10px] bg-rose-50 text-rose-700 px-1.5 py-0.2 rounded border border-rose-200">🚫 noce</span>` : ''}
             </div>
           </td>
         `;
@@ -1330,13 +1339,13 @@
           const isVacation = emp.vacation_days && emp.vacation_days.includes(dStr);
           const isClosed = result.closed_days && result.closed_days.includes(dStr);
 
-          let content = '<span class="text-zinc-600 font-mono">-</span>';
-          let cellClass = 'text-center border-l border-zinc-800/60 py-2 px-1 cursor-pointer hover:bg-zinc-800/50 transition';
+          let content = '<span class="text-neutral-300 font-mono">-</span>';
+          let cellClass = 'text-center border-l border-neutral-200/80 py-2 px-1 cursor-pointer hover:bg-neutral-100 transition';
 
           if (isClosed) {
-            content = `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-950/40 text-rose-300 border border-rose-800/60">ZAMK</span>`;
+            content = `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">ZAMK</span>`;
           } else if (isVacation) {
-            content = `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-950/60 text-emerald-300 border border-emerald-700/60">U</span>`;
+            content = `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">U</span>`;
           } else if (shiftId !== undefined) {
             const shiftDef = result.shift_definitions.find(s => s.id === shiftId);
             const c = SHIFT_THEMES[shiftId % SHIFT_THEMES.length];
@@ -1350,17 +1359,17 @@
         // Kolumny podsumowania
         const percent = empNorm > 0 ? Math.min(100, Math.round((assignedH / empNorm) * 100)) : 100;
         html += `
-          <td class="py-2.5 px-3 border-l border-zinc-800 text-center">
-            <div class="font-bold text-zinc-200 text-xs font-mono">${assignedH}h <span class="text-[10px] text-zinc-500 font-normal">/ ${empNorm}h</span></div>
-            <div class="w-full bg-zinc-800 h-1.5 rounded-full overflow-hidden mt-1.5">
-              <div class="bg-emerald-500 h-full rounded-full" style="width: ${percent}%"></div>
+          <td class="py-2.5 px-3 border-l border-neutral-200 text-center">
+            <div class="font-bold text-neutral-900 text-xs font-mono">${assignedH}h <span class="text-[10px] text-neutral-400 font-normal">/ ${empNorm}h</span></div>
+            <div class="w-full bg-neutral-200 h-1.5 rounded-full overflow-hidden mt-1.5">
+              <div class="bg-black h-full rounded-full" style="width: ${percent}%"></div>
             </div>
           </td>
         `;
 
-        const diffClass = diff === 0 ? 'text-emerald-400 bg-emerald-950/40 border-emerald-800/70' : diff > 0 ? 'text-amber-400 bg-amber-950/40 border-amber-800/70' : 'text-zinc-400 bg-zinc-800/60 border-zinc-700';
+        const diffClass = diff === 0 ? 'text-emerald-700 bg-emerald-50 border-emerald-200' : diff > 0 ? 'text-amber-800 bg-amber-50 border-amber-200' : 'text-neutral-600 bg-neutral-100 border-neutral-200';
         html += `
-          <td class="py-2.5 px-3 border-l border-zinc-800 text-center font-mono">
+          <td class="py-2.5 px-3 border-l border-neutral-200 text-center font-mono">
             <span class="inline-block px-2 py-0.5 rounded text-xs font-bold border ${diffClass}">
               ${diff >= 0 ? '+' : ''}${diff}h
             </span>
@@ -1372,10 +1381,10 @@
 
       // 5. WIERSZE OBSADY I ZAPOTRZEBOWANIA (COVERAGE ROWS)
       result.shift_definitions.forEach((s) => {
-        html += `<tr class="bg-zinc-950/90 text-[11px] font-mono border-t-2 border-zinc-800">`;
-        html += `<td class="py-2 px-3 sticky left-0 bg-zinc-950 z-10 border-r border-zinc-800 text-zinc-400 font-sans font-medium flex items-center justify-between">
+        html += `<tr class="bg-neutral-50 text-[11px] font-mono border-t-2 border-neutral-200">`;
+        html += `<td class="py-2 px-3 sticky left-0 bg-neutral-50 z-10 border-r border-neutral-200 text-neutral-700 font-sans font-medium flex items-center justify-between">
           <span>Obsada: ${s.name}</span>
-          <span class="text-[9px] bg-zinc-800 text-zinc-400 px-1 rounded font-mono">ID ${s.id}</span>
+          <span class="text-[9px] bg-white text-neutral-600 px-1 rounded border border-neutral-200 font-mono">ID ${s.id}</span>
         </td>`;
 
         result.calendar_dates.forEach((dStr, dIdx) => {
@@ -1389,17 +1398,17 @@
           const requiredCount = payload.demand[`d${dIdx}_s${s.id}`] !== undefined ? payload.demand[`d${dIdx}_s${s.id}`] : 1;
           const isClosed = result.closed_days && result.closed_days.includes(dStr);
 
-          let badgeClass = 'text-emerald-400 bg-emerald-950/40 border-emerald-700/50';
+          let badgeClass = 'text-emerald-700 bg-emerald-50 border-emerald-200';
           if (isClosed) {
-            badgeClass = 'text-zinc-500 bg-zinc-900 border-zinc-800';
+            badgeClass = 'text-neutral-400 bg-neutral-100 border-neutral-200';
           } else if (actualCount < requiredCount) {
-            badgeClass = 'text-rose-400 bg-rose-950/50 border-rose-600/60 font-bold';
+            badgeClass = 'text-rose-700 bg-rose-50 border-rose-300 font-bold';
           } else if (actualCount > requiredCount) {
-            badgeClass = 'text-amber-400 bg-amber-950/40 border-amber-600/50';
+            badgeClass = 'text-amber-800 bg-amber-50 border-amber-200';
           }
 
           html += `
-            <td class="text-center py-1.5 px-0.5 border-l border-zinc-800/80">
+            <td class="text-center py-1.5 px-0.5 border-l border-neutral-200">
               <span class="inline-block px-1.5 py-0.5 rounded text-[10px] border ${badgeClass}">
                 ${isClosed ? '0' : `${actualCount}/${requiredCount}`}
               </span>
@@ -1407,8 +1416,8 @@
           `;
         });
 
-        html += `<td class="text-center py-2 px-2 border-l border-zinc-800 text-zinc-500 text-[10px]">-</td>`;
-        html += `<td class="text-center py-2 px-2 border-l border-zinc-800 text-zinc-500 text-[10px]">-</td>`;
+        html += `<td class="text-center py-2 px-2 border-l border-neutral-200 text-neutral-400 text-[10px]">-</td>`;
+        html += `<td class="text-center py-2 px-2 border-l border-neutral-200 text-neutral-400 text-[10px]">-</td>`;
         html += `</tr>`;
       });
 
@@ -1420,13 +1429,21 @@
     // Pobieranie Excela (.xlsx)
     async function exportToExcel() {
       if (!currentPayload) return;
+      const btn = document.getElementById('exportExcelBtn');
+      const prevHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Generowanie...`;
+      lucide.createIcons();
       try {
         const res = await fetch('/api/export-excel', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(currentPayload)
         });
-        if (!res.ok) throw new Error("Błąd podczas eksportu do Excela");
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(errText || "Błąd podczas eksportu do Excela");
+        }
         const blob = await res.blob();
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -1435,8 +1452,13 @@
         document.body.appendChild(a);
         a.click();
         a.remove();
+        window.URL.revokeObjectURL(url);
       } catch (e) {
         alert("Nie udało się pobrać pliku: " + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = prevHtml;
+        lucide.createIcons();
       }
     }
 

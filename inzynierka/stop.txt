@@ -1,1 +1,13 @@
 docker compose down
+
+przynajmniej tryp pasywny i określenie listy , aninimowy użytkownik wysyłanie i odbieranie plików 
+
+
+
+
+
+
+notatnik 
+
+
+ftp i samba

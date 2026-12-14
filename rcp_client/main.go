@@ -192,6 +192,12 @@ func handleExportExcel(w http.ResponseWriter, r *http.Request) {
 	}
 	defer resp.Body.Close()
 
+	if resp.StatusCode != http.StatusOK {
+		respBody, _ := io.ReadAll(resp.Body)
+		http.Error(w, fmt.Sprintf("Błąd eksportu Excel (%d): %s", resp.StatusCode, string(respBody)), resp.StatusCode)
+		return
+	}
+
 	w.Header().Set("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 	w.Header().Set("Content-Disposition", "attachment; filename=harmonogram_pracy.xlsx")
 	io.Copy(w, resp.Body)

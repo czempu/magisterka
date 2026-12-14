@@ -213,6 +213,12 @@ def run_benchmark(request: ScheduleRequest):
         t_scip = max(res_scip.solve_time_seconds, 0.0001)
         speedup = round(t_scip / t_cpsat, 2)
         winner = "Google OR-Tools CP-SAT" if t_cpsat <= t_scip else "SCIP MILP"
+        if t_cpsat <= t_scip:
+            cpsat_rel = f"{(t_scip / t_cpsat):.2f}$\\times$"
+            scip_rel = "1.00$\\times$"
+        else:
+            cpsat_rel = "1.00$\\times$"
+            scip_rel = f"{(t_cpsat / t_scip):.2f}$\\times$"
 
         num_employees = len(request.employees)
         num_days = len(res_cpsat.calendar_dates)
@@ -226,8 +232,8 @@ def run_benchmark(request: ScheduleRequest):
 \\hline
 \\textbf{{Algorytm}} & \\textbf{{Status}} & \\textbf{{Czas obliczeń [s]}} & \\textbf{{Funkcja Celu}} & \\textbf{{Przyspieszenie}} \\\\
 \\hline
-CP-SAT (OR-Tools) & {res_cpsat.status} & {res_cpsat.solve_time_seconds:.4f} s & {res_cpsat.objective_value if res_cpsat.objective_value is not None else '-'} & {speedup:.2f}$\\times$ \\\\
-SCIP (PySCIPOpt)  & {res_scip.status}  & {res_scip.solve_time_seconds:.4f} s  & {res_scip.objective_value if res_scip.objective_value is not None else '-'} & 1.00$\\times$ \\\\
+CP-SAT (OR-Tools) & {res_cpsat.status} & {res_cpsat.solve_time_seconds:.4f} s & {res_cpsat.objective_value if res_cpsat.objective_value is not None else '-'} & {cpsat_rel} \\\\
+SCIP (PySCIPOpt)  & {res_scip.status}  & {res_scip.solve_time_seconds:.4f} s  & {res_scip.objective_value if res_scip.objective_value is not None else '-'} & {scip_rel} \\\\
 \\hline
 \\end{{tabular}}
 \\end{{table}}"""
