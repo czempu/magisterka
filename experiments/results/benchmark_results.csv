@@ -1,17 +1,17 @@
-instance_id,category,num_employees,num_days,num_shifts,num_variables,solver,status,solve_time_seconds,peak_memory_mb,objective_value
-Small-1 (5e_7d),Small,5,7,2,70,CP-SAT,OPTIMAL,0.0112,0.05,0.0
-Small-1 (5e_7d),Small,5,7,2,70,SCIP,OPTIMAL,0.0071,0.05,0.0
-Small-2 (7e_7d),Small,7,7,3,147,CP-SAT,OPTIMAL,0.0155,0.06,0.0
-Small-2 (7e_7d),Small,7,7,3,147,SCIP,OPTIMAL,0.0136,0.09,0.0
-Small-3 (10e_14d),Small,10,14,3,420,CP-SAT,OPTIMAL,0.0342,0.1,0.0
-Small-3 (10e_14d),Small,10,14,3,420,SCIP,OPTIMAL,0.0366,0.27,0.0
-Medium-1 (20e_14d),Medium,20,14,3,840,CP-SAT,OPTIMAL,0.0768,0.19,0.0
-Medium-1 (20e_14d),Medium,20,14,3,840,SCIP,OPTIMAL,0.0675,0.6,0.0
-Medium-2 (25e_21d),Medium,25,21,3,1575,CP-SAT,OPTIMAL,0.1263,0.35,0.0
-Medium-2 (25e_21d),Medium,25,21,3,1575,SCIP,OPTIMAL,0.1241,1.1,0.0
-Medium-3 (30e_30d),Medium,30,30,3,2700,CP-SAT,OPTIMAL,0.2167,0.5,0.0
-Medium-3 (30e_30d),Medium,30,30,3,2700,SCIP,OPTIMAL,0.2164,1.78,0.0
-Large-1 (50e_30d),Large,50,30,3,4500,CP-SAT,OPTIMAL,0.4223,0.86,0.0
-Large-1 (50e_30d),Large,50,30,3,4500,SCIP,OPTIMAL,0.3787,2.87,0.0
-Large-2 (75e_30d),Large,75,30,3,6750,CP-SAT,OPTIMAL,0.7346,1.36,0.0
-Large-2 (75e_30d),Large,75,30,3,6750,SCIP,OPTIMAL,0.623,4.77,0.0
+instance_id,category,num_employees,num_days,num_shifts,num_variables,solver,status,solve_time_seconds,peak_memory_mb,baseline_rss_mb,peak_rss_delta_mb,peak_python_heap_mb,objective_value
+Small-1 (5e_7d),Small,5,7,3,105,CP-SAT,OPTIMAL,0.0277,106.68,81.41,25.27,0.07,0.0
+Small-1 (5e_7d),Small,5,7,3,105,SCIP,OPTIMAL,0.0083,53.88,44.49,9.39,0.09,0.0
+Small-2 (7e_7d),Small,7,7,3,147,CP-SAT,OPTIMAL,0.0385,110.11,81.21,28.9,0.07,0.0
+Small-2 (7e_7d),Small,7,7,3,147,SCIP,OPTIMAL,0.0141,55.1,44.56,10.54,0.12,0.0
+Small-3 (10e_14d),Small,10,14,3,420,CP-SAT,OPTIMAL,0.0778,132.19,81.57,50.62,0.13,0.0
+Small-3 (10e_14d),Small,10,14,3,420,SCIP,OPTIMAL,0.0281,60.24,44.6,15.64,0.32,0.0
+Medium-1 (20e_14d),Medium,20,14,3,840,CP-SAT,OPTIMAL,0.1304,176.07,81.63,94.45,0.24,0.0
+Medium-1 (20e_14d),Medium,20,14,3,840,SCIP,OPTIMAL,0.047,70.27,44.64,25.62,0.7,0.0
+Medium-2 (25e_21d),Medium,25,21,3,1575,CP-SAT,OPTIMAL,0.2465,232.03,81.57,150.46,0.42,0.0
+Medium-2 (25e_21d),Medium,25,21,3,1575,SCIP,OPTIMAL,0.1167,78.87,44.65,34.22,1.29,0.0
+Medium-3 (30e_30d),Medium,30,30,3,2700,CP-SAT,OPTIMAL,0.3962,322.8,81.75,241.05,0.62,0.0
+Medium-3 (30e_30d),Medium,30,30,3,2700,SCIP,OPTIMAL,0.2236,95.42,44.85,50.57,2.11,0.0
+Large-1 (50e_30d),Large,50,30,3,4500,CP-SAT,OPTIMAL,0.7595,445.29,81.39,363.9,1.02,0.0
+Large-1 (50e_30d),Large,50,30,3,4500,SCIP,OPTIMAL,0.5108,124.71,44.67,80.04,3.47,0.0
+Large-2 (75e_30d),Large,75,30,3,6750,CP-SAT,OPTIMAL,1.014,612.96,81.71,531.26,1.56,0.0
+Large-2 (75e_30d),Large,75,30,3,6750,SCIP,OPTIMAL,0.8876,189.29,44.83,144.46,5.21,0.0

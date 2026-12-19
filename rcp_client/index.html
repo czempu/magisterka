@@ -446,6 +446,7 @@
             </div>
             <div class="space-y-2 text-xs">
               <div class="flex justify-between"><span class="text-neutral-500">Czas rozwiązania:</span> <span id="benchCpsatTime" class="font-mono font-bold text-blue-700">-</span></div>
+              <div class="flex justify-between"><span class="text-neutral-500">Pamięć RAM (OS Peak / Δ):</span> <span id="benchCpsatMem" class="font-mono font-semibold text-neutral-900">-</span></div>
               <div class="flex justify-between"><span class="text-neutral-500">Status rozwiązania:</span> <span id="benchCpsatStatus" class="font-mono text-neutral-900 font-semibold">-</span></div>
               <div class="flex justify-between"><span class="text-neutral-500">Wartość funkcji celu:</span> <span id="benchCpsatObj" class="font-mono text-neutral-900">-</span></div>
             </div>
@@ -462,6 +463,7 @@
             </div>
             <div class="space-y-2 text-xs">
               <div class="flex justify-between"><span class="text-neutral-500">Czas rozwiązania:</span> <span id="benchScipTime" class="font-mono font-bold text-orange-700">-</span></div>
+              <div class="flex justify-between"><span class="text-neutral-500">Pamięć RAM (OS Peak / Δ):</span> <span id="benchScipMem" class="font-mono font-semibold text-neutral-900">-</span></div>
               <div class="flex justify-between"><span class="text-neutral-500">Status rozwiązania:</span> <span id="benchScipStatus" class="font-mono text-neutral-900 font-semibold">-</span></div>
               <div class="flex justify-between"><span class="text-neutral-500">Wartość funkcji celu:</span> <span id="benchScipObj" class="font-mono text-neutral-900">-</span></div>
             </div>
@@ -1047,10 +1049,12 @@
 
         // Wypełnij Modal Benchmarku
         document.getElementById('benchCpsatTime').textContent = `${(data.cpsat_time_seconds * 1000).toFixed(1)} ms (${data.cpsat_time_seconds.toFixed(4)} s)`;
+        document.getElementById('benchCpsatMem').textContent = `${data.cpsat_peak_memory_mb.toFixed(2)} MB (+${data.cpsat_memory_delta_mb.toFixed(2)} MB)`;
         document.getElementById('benchCpsatStatus').textContent = data.cpsat_result.status;
         document.getElementById('benchCpsatObj').textContent = data.cpsat_result.objective_value !== null ? data.cpsat_result.objective_value : '0.0';
 
         document.getElementById('benchScipTime').textContent = `${(data.scip_time_seconds * 1000).toFixed(1)} ms (${data.scip_time_seconds.toFixed(4)} s)`;
+        document.getElementById('benchScipMem').textContent = `${data.scip_peak_memory_mb.toFixed(2)} MB (+${data.scip_memory_delta_mb.toFixed(2)} MB)`;
         document.getElementById('benchScipStatus').textContent = data.scip_result.status;
         document.getElementById('benchScipObj').textContent = data.scip_result.objective_value !== null ? data.scip_result.objective_value : '0.0';
 

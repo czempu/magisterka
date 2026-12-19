@@ -12,6 +12,7 @@ from core.models import (
 )
 from solvers.cp_solver import solve_with_cpsat
 from solvers.scip_solver import solve_with_scip
+from core.memory_utils import run_solver_isolated
 from api.task_manager import task_manager
 from core.excel_exporter import export_schedule_to_excel
 
@@ -194,20 +195,21 @@ def export_to_excel_endpoint(request: ScheduleRequest):
     tags=["Harmonogramowanie Bezpośrednie"],
     summary="Pojedynek solverów: CP-SAT vs SCIP (Benchmark na potrzeby pracy badawczej)",
     description="""
-Uruchamia obydwa solvery (**Google OR-Tools CP-SAT** oraz **SCIP MILP**) na identycznym zestawie danych wejściowych,
-mierząc dokładny czas obliczeń matematycznych, status rozwiązań oraz wyliczając stosunek przyspieszenia (*speedup*).
+Uruchamia obydwa solvery (**Google OR-Tools CP-SAT** oraz **SCIP MILP**) w izolowanych podprocesach na identycznym zestawie danych wejściowych,
+mierząc dokładny czas obliczeń matematycznych, rzeczywiste zużycie pamięci RAM (OS Peak RSS oraz przyrost Delta RSS obejmujące stertę Pythona i pamięć natywną C++),
+status rozwiązań oraz stosunek przyspieszenia (*speedup*).
 Generuje również gotowy kod tabeli **LaTeX** do bezpośredniego wklejenia do pracy magisterskiej.
 """
 )
 def run_benchmark(request: ScheduleRequest):
     try:
-        # 1. Obliczenia CP-SAT
+        # 1. Obliczenia CP-SAT w izolowanym podprocesie (pełny pomiar pamięci natywnej OS Peak RSS)
         req_cpsat = request.model_copy(update={"solver_choice": "cp-sat"})
-        res_cpsat = solve_with_cpsat(req_cpsat)
+        res_cpsat, mem_cpsat = run_solver_isolated(req_cpsat, solver_type="cp-sat")
 
-        # 2. Obliczenia SCIP
+        # 2. Obliczenia SCIP w izolowanym podprocesie (pełny pomiar pamięci natywnej OS Peak RSS)
         req_scip = request.model_copy(update={"solver_choice": "scip"})
-        res_scip = solve_with_scip(req_scip)
+        res_scip, mem_scip = run_solver_isolated(req_scip, solver_type="scip")
 
         t_cpsat = max(res_cpsat.solve_time_seconds, 0.0001)
         t_scip = max(res_scip.solve_time_seconds, 0.0001)
@@ -221,19 +223,19 @@ def run_benchmark(request: ScheduleRequest):
             scip_rel = f"{(t_cpsat / t_scip):.2f}$\\times$"
 
         num_employees = len(request.employees)
-        num_days = len(res_cpsat.calendar_dates)
+        num_days = len(res_cpsat.calendar_dates) or request.num_days
 
         latex_table = f"""% Tabela wygenerowana automatycznie przez RCP Scheduler Studio
 \\begin{{table}}[htbp]
 \\centering
-\\caption{{Porównanie efektywności algorytmów CP-SAT oraz SCIP MILP (Instancja: {num_employees} pracowników, {num_days} dni)}}
+\\caption{{Porównanie efektywności algorytmów CP-SAT oraz SCIP MILP (Instancja: {num_employees} pracowników, {num_days} dni; pamięć OS RSS obejmuje pamięć natywną C++)}}
 \\label{{tab:benchmark_cpsat_scip}}
-\\begin{{tabular}}{{lcccc}}
+\\begin{{tabular}}{{lccccc}}
 \\hline
-\\textbf{{Algorytm}} & \\textbf{{Status}} & \\textbf{{Czas obliczeń [s]}} & \\textbf{{Funkcja Celu}} & \\textbf{{Przyspieszenie}} \\\\
+\\textbf{{Algorytm}} & \\textbf{{Status}} & \\textbf{{Czas [s]}} & \\textbf{{RAM Peak / $\\Delta$ [MB]}} & \\textbf{{Funkcja Celu}} & \\textbf{{Przyspieszenie}} \\\\
 \\hline
-CP-SAT (OR-Tools) & {res_cpsat.status} & {res_cpsat.solve_time_seconds:.4f} s & {res_cpsat.objective_value if res_cpsat.objective_value is not None else '-'} & {cpsat_rel} \\\\
-SCIP (PySCIPOpt)  & {res_scip.status}  & {res_scip.solve_time_seconds:.4f} s  & {res_scip.objective_value if res_scip.objective_value is not None else '-'} & {scip_rel} \\\\
+CP-SAT (OR-Tools) & {res_cpsat.status} & {res_cpsat.solve_time_seconds:.4f} s & {mem_cpsat.peak_rss_mb:.2f} / +{mem_cpsat.peak_rss_delta_mb:.2f} MB & {res_cpsat.objective_value if res_cpsat.objective_value is not None else '-'} & {cpsat_rel} \\\\
+SCIP (PySCIPOpt)  & {res_scip.status}  & {res_scip.solve_time_seconds:.4f} s  & {mem_scip.peak_rss_mb:.2f} / +{mem_scip.peak_rss_delta_mb:.2f} MB & {res_scip.objective_value if res_scip.objective_value is not None else '-'} & {scip_rel} \\\\
 \\hline
 \\end{{tabular}}
 \\end{{table}}"""
@@ -243,6 +245,10 @@ SCIP (PySCIPOpt)  & {res_scip.status}  & {res_scip.solve_time_seconds:.4f} s  & 
             scip_result=res_scip,
             cpsat_time_seconds=res_cpsat.solve_time_seconds,
             scip_time_seconds=res_scip.solve_time_seconds,
+            cpsat_peak_memory_mb=mem_cpsat.peak_rss_mb,
+            scip_peak_memory_mb=mem_scip.peak_rss_mb,
+            cpsat_memory_delta_mb=mem_cpsat.peak_rss_delta_mb,
+            scip_memory_delta_mb=mem_scip.peak_rss_delta_mb,
             speedup_ratio=speedup,
             winner=winner,
             latex_table_code=latex_table

@@ -4,12 +4,15 @@
     "category": "Small",
     "num_employees": 5,
     "num_days": 7,
-    "num_shifts": 2,
-    "num_variables": 70,
+    "num_shifts": 3,
+    "num_variables": 105,
     "solver": "CP-SAT",
     "status": "OPTIMAL",
-    "solve_time_seconds": 0.0112,
-    "peak_memory_mb": 0.05,
+    "solve_time_seconds": 0.0277,
+    "peak_memory_mb": 106.68,
+    "baseline_rss_mb": 81.41,
+    "peak_rss_delta_mb": 25.27,
+    "peak_python_heap_mb": 0.07,
     "objective_value": 0.0
   },
   {
@@ -17,12 +20,15 @@
     "category": "Small",
     "num_employees": 5,
     "num_days": 7,
-    "num_shifts": 2,
-    "num_variables": 70,
+    "num_shifts": 3,
+    "num_variables": 105,
     "solver": "SCIP",
     "status": "OPTIMAL",
-    "solve_time_seconds": 0.0071,
-    "peak_memory_mb": 0.05,
+    "solve_time_seconds": 0.0083,
+    "peak_memory_mb": 53.88,
+    "baseline_rss_mb": 44.49,
+    "peak_rss_delta_mb": 9.39,
+    "peak_python_heap_mb": 0.09,
     "objective_value": 0.0
   },
   {
@@ -34,8 +40,11 @@
     "num_variables": 147,
     "solver": "CP-SAT",
     "status": "OPTIMAL",
-    "solve_time_seconds": 0.0155,
-    "peak_memory_mb": 0.06,
+    "solve_time_seconds": 0.0385,
+    "peak_memory_mb": 110.11,
+    "baseline_rss_mb": 81.21,
+    "peak_rss_delta_mb": 28.9,
+    "peak_python_heap_mb": 0.07,
     "objective_value": 0.0
   },
   {
@@ -47,8 +56,11 @@
     "num_variables": 147,
     "solver": "SCIP",
     "status": "OPTIMAL",
-    "solve_time_seconds": 0.0136,
-    "peak_memory_mb": 0.09,
+    "solve_time_seconds": 0.0141,
+    "peak_memory_mb": 55.1,
+    "baseline_rss_mb": 44.56,
+    "peak_rss_delta_mb": 10.54,
+    "peak_python_heap_mb": 0.12,
     "objective_value": 0.0
   },
   {
@@ -60,8 +72,11 @@
     "num_variables": 420,
     "solver": "CP-SAT",
     "status": "OPTIMAL",
-    "solve_time_seconds": 0.0342,
-    "peak_memory_mb": 0.1,
+    "solve_time_seconds": 0.0778,
+    "peak_memory_mb": 132.19,
+    "baseline_rss_mb": 81.57,
+    "peak_rss_delta_mb": 50.62,
+    "peak_python_heap_mb": 0.13,
     "objective_value": 0.0
   },
   {
@@ -73,8 +88,11 @@
     "num_variables": 420,
     "solver": "SCIP",
     "status": "OPTIMAL",
-    "solve_time_seconds": 0.0366,
-    "peak_memory_mb": 0.27,
+    "solve_time_seconds": 0.0281,
+    "peak_memory_mb": 60.24,
+    "baseline_rss_mb": 44.6,
+    "peak_rss_delta_mb": 15.64,
+    "peak_python_heap_mb": 0.32,
     "objective_value": 0.0
   },
   {
@@ -86,8 +104,11 @@
     "num_variables": 840,
     "solver": "CP-SAT",
     "status": "OPTIMAL",
-    "solve_time_seconds": 0.0768,
-    "peak_memory_mb": 0.19,
+    "solve_time_seconds": 0.1304,
+    "peak_memory_mb": 176.07,
+    "baseline_rss_mb": 81.63,
+    "peak_rss_delta_mb": 94.45,
+    "peak_python_heap_mb": 0.24,
     "objective_value": 0.0
   },
   {
@@ -99,8 +120,11 @@
     "num_variables": 840,
     "solver": "SCIP",
     "status": "OPTIMAL",
-    "solve_time_seconds": 0.0675,
-    "peak_memory_mb": 0.6,
+    "solve_time_seconds": 0.047,
+    "peak_memory_mb": 70.27,
+    "baseline_rss_mb": 44.64,
+    "peak_rss_delta_mb": 25.62,
+    "peak_python_heap_mb": 0.7,
     "objective_value": 0.0
   },
   {
@@ -112,8 +136,11 @@
     "num_variables": 1575,
     "solver": "CP-SAT",
     "status": "OPTIMAL",
-    "solve_time_seconds": 0.1263,
-    "peak_memory_mb": 0.35,
+    "solve_time_seconds": 0.2465,
+    "peak_memory_mb": 232.03,
+    "baseline_rss_mb": 81.57,
+    "peak_rss_delta_mb": 150.46,
+    "peak_python_heap_mb": 0.42,
     "objective_value": 0.0
   },
   {
@@ -125,8 +152,11 @@
     "num_variables": 1575,
     "solver": "SCIP",
     "status": "OPTIMAL",
-    "solve_time_seconds": 0.1241,
-    "peak_memory_mb": 1.1,
+    "solve_time_seconds": 0.1167,
+    "peak_memory_mb": 78.87,
+    "baseline_rss_mb": 44.65,
+    "peak_rss_delta_mb": 34.22,
+    "peak_python_heap_mb": 1.29,
     "objective_value": 0.0
   },
   {
@@ -138,8 +168,11 @@
     "num_variables": 2700,
     "solver": "CP-SAT",
     "status": "OPTIMAL",
-    "solve_time_seconds": 0.2167,
-    "peak_memory_mb": 0.5,
+    "solve_time_seconds": 0.3962,
+    "peak_memory_mb": 322.8,
+    "baseline_rss_mb": 81.75,
+    "peak_rss_delta_mb": 241.05,
+    "peak_python_heap_mb": 0.62,
     "objective_value": 0.0
   },
   {
@@ -151,8 +184,11 @@
     "num_variables": 2700,
     "solver": "SCIP",
     "status": "OPTIMAL",
-    "solve_time_seconds": 0.2164,
-    "peak_memory_mb": 1.78,
+    "solve_time_seconds": 0.2236,
+    "peak_memory_mb": 95.42,
+    "baseline_rss_mb": 44.85,
+    "peak_rss_delta_mb": 50.57,
+    "peak_python_heap_mb": 2.11,
     "objective_value": 0.0
   },
   {
@@ -164,8 +200,11 @@
     "num_variables": 4500,
     "solver": "CP-SAT",
     "status": "OPTIMAL",
-    "solve_time_seconds": 0.4223,
-    "peak_memory_mb": 0.86,
+    "solve_time_seconds": 0.7595,
+    "peak_memory_mb": 445.29,
+    "baseline_rss_mb": 81.39,
+    "peak_rss_delta_mb": 363.9,
+    "peak_python_heap_mb": 1.02,
     "objective_value": 0.0
   },
   {
@@ -177,8 +216,11 @@
     "num_variables": 4500,
     "solver": "SCIP",
     "status": "OPTIMAL",
-    "solve_time_seconds": 0.3787,
-    "peak_memory_mb": 2.87,
+    "solve_time_seconds": 0.5108,
+    "peak_memory_mb": 124.71,
+    "baseline_rss_mb": 44.67,
+    "peak_rss_delta_mb": 80.04,
+    "peak_python_heap_mb": 3.47,
     "objective_value": 0.0
   },
   {
@@ -190,8 +232,11 @@
     "num_variables": 6750,
     "solver": "CP-SAT",
     "status": "OPTIMAL",
-    "solve_time_seconds": 0.7346,
-    "peak_memory_mb": 1.36,
+    "solve_time_seconds": 1.014,
+    "peak_memory_mb": 612.96,
+    "baseline_rss_mb": 81.71,
+    "peak_rss_delta_mb": 531.26,
+    "peak_python_heap_mb": 1.56,
     "objective_value": 0.0
   },
   {
@@ -203,8 +248,11 @@
     "num_variables": 6750,
     "solver": "SCIP",
     "status": "OPTIMAL",
-    "solve_time_seconds": 0.623,
-    "peak_memory_mb": 4.77,
+    "solve_time_seconds": 0.8876,
+    "peak_memory_mb": 189.29,
+    "baseline_rss_mb": 44.83,
+    "peak_rss_delta_mb": 144.46,
+    "peak_python_heap_mb": 5.21,
     "objective_value": 0.0
   }
 ]
