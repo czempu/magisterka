@@ -1,8 +1,15 @@
 from ortools.sat.python import cp_model
+import math
 import time
 from core.models import ScheduleRequest, ScheduleResponse
 from core.calendar_utils import CalendarContext
-from core.shift_rules import calculate_forbidden_transitions
+from core.shift_rules import (
+    calculate_forbidden_transitions,
+    get_night_shift_ids,
+    FAIRNESS_NIGHT_BALANCE_WEIGHT,
+    BACKWARD_ROTATION_PENALTY_WEIGHT,
+    HOLIDAY_SUNDAY_PENALTY_WEIGHT,
+)
 
 def solve_with_cpsat(request: ScheduleRequest) -> ScheduleResponse:
     start_time = time.perf_counter()
@@ -167,10 +174,36 @@ def solve_with_cpsat(request: ScheduleRequest) -> ScheduleResponse:
                             objective_terms.append(pref.weight * x[(e_idx, target_d, s)])
 
     # Sprawiedliwy podział nocek (jeśli istnieje zmiana nocna)
-    night_shift_ids = [s.id for s in shifts if "noc" in s.name.lower() or s.start_hour >= 20 or s.start_hour < 4]
+    night_shift_ids = get_night_shift_ids(shifts)
     if request.fairness_balance_nights and night_shift_ids:
-        # Minimalizacja różnicy w liczbie nocek między pracownikami
-        pass
+        eligible_night_emps = [
+            e_idx
+            for e_idx, emp in enumerate(request.employees)
+            if any(ns not in emp.disallowed_shift_ids for ns in night_shift_ids)
+        ]
+        if len(eligible_night_emps) >= 2:
+            total_required_nights = sum(
+                0
+                if (cal_ctx and cal_ctx.is_closed(d))
+                else request.demand.get(f"d{d}_s{ns}", 1)
+                for d in range(request.num_days)
+                for ns in night_shift_ids
+            )
+            num_eligible = len(eligible_night_emps)
+            max_nights_lb = min(request.num_days, math.ceil(total_required_nights / num_eligible))
+            min_nights_ub = min(request.num_days, total_required_nights // num_eligible)
+
+            max_nights = model.NewIntVar(max_nights_lb, request.num_days, "fairness_max_nights")
+            min_nights = model.NewIntVar(0, min_nights_ub, "fairness_min_nights")
+            for e_idx in eligible_night_emps:
+                emp_nights = sum(
+                    x[(e_idx, d, ns)]
+                    for d in range(request.num_days)
+                    for ns in night_shift_ids
+                )
+                model.Add(emp_nights <= max_nights)
+                model.Add(emp_nights >= min_nights)
+            objective_terms.append(FAIRNESS_NIGHT_BALANCE_WEIGHT * (max_nights - min_nights))
 
     # Ergonomia rotacji zmian
     if request.enforce_forward_rotation:
@@ -182,13 +215,13 @@ def solve_with_cpsat(request: ScheduleRequest) -> ScheduleResponse:
                             penalty_var = model.NewBoolVar(f"backward_rot_e{e}_d{d}_{s1}_{s2}")
                             model.AddBoolAnd([x[(e, d, s1)], x[(e, d + 1, s2)]]).OnlyEnforceIf(penalty_var)
                             model.AddBoolOr([x[(e, d, s1)].Not(), x[(e, d + 1, s2)].Not()]).OnlyEnforceIf(penalty_var.Not())
-                            objective_terms.append(5 * penalty_var)
+                            objective_terms.append(BACKWARD_ROTATION_PENALTY_WEIGHT * penalty_var)
 
     if cal_ctx:
         for e in range(request.num_employees):
             for d in range(request.num_days):
                 if cal_ctx.is_holiday(d) or cal_ctx.is_sunday(d):
-                    objective_terms.append(1 * works_day[(e, d)])
+                    objective_terms.append(HOLIDAY_SUNDAY_PENALTY_WEIGHT * works_day[(e, d)])
 
     if objective_terms:
         model.Minimize(sum(objective_terms))

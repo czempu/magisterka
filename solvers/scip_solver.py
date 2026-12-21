@@ -1,8 +1,15 @@
 from pyscipopt import Model, quicksum
+import math
 import time
 from core.models import ScheduleRequest, ScheduleResponse
 from core.calendar_utils import CalendarContext
-from core.shift_rules import calculate_forbidden_transitions
+from core.shift_rules import (
+    calculate_forbidden_transitions,
+    get_night_shift_ids,
+    FAIRNESS_NIGHT_BALANCE_WEIGHT,
+    BACKWARD_ROTATION_PENALTY_WEIGHT,
+    HOLIDAY_SUNDAY_PENALTY_WEIGHT,
+)
 
 def solve_with_scip(request: ScheduleRequest) -> ScheduleResponse:
     start_time = time.perf_counter()
@@ -161,6 +168,42 @@ def solve_with_scip(request: ScheduleRequest) -> ScheduleResponse:
                         if s != pref.preferred_shift_id:
                             objective_expr.append(pref.weight * x[(e_idx, target_d, s)])
 
+    # Sprawiedliwy podział nocek (jeśli istnieje zmiana nocna)
+    night_shift_ids = get_night_shift_ids(shifts)
+    if request.fairness_balance_nights and night_shift_ids:
+        eligible_night_emps = [
+            e_idx
+            for e_idx, emp in enumerate(request.employees)
+            if any(ns not in emp.disallowed_shift_ids for ns in night_shift_ids)
+        ]
+        if len(eligible_night_emps) >= 2:
+            total_required_nights = sum(
+                0
+                if (cal_ctx and cal_ctx.is_closed(d))
+                else request.demand.get(f"d{d}_s{ns}", 1)
+                for d in range(request.num_days)
+                for ns in night_shift_ids
+            )
+            num_eligible = len(eligible_night_emps)
+            max_nights_lb = min(request.num_days, math.ceil(total_required_nights / num_eligible))
+            min_nights_ub = min(request.num_days, total_required_nights // num_eligible)
+
+            max_nights = model.addVar(
+                vtype="I", lb=max_nights_lb, ub=request.num_days, name="fairness_max_nights"
+            )
+            min_nights = model.addVar(
+                vtype="I", lb=0, ub=min_nights_ub, name="fairness_min_nights"
+            )
+            for e_idx in eligible_night_emps:
+                emp_nights = quicksum(
+                    x[(e_idx, d, ns)]
+                    for d in range(request.num_days)
+                    for ns in night_shift_ids
+                )
+                model.addCons(emp_nights <= max_nights)
+                model.addCons(emp_nights >= min_nights)
+            objective_expr.append(FAIRNESS_NIGHT_BALANCE_WEIGHT * (max_nights - min_nights))
+
     # Rotacja wsteczna
     if request.enforce_forward_rotation:
         for e in range(request.num_employees):
@@ -170,14 +213,14 @@ def solve_with_scip(request: ScheduleRequest) -> ScheduleResponse:
                         if shifts[s2].start_hour < shifts[s1].start_hour:
                             rot_pen_var = model.addVar(vtype="B", name=f"rot_{e}_{d}_{s1}_{s2}")
                             model.addCons(rot_pen_var >= x[(e, d, s1)] + x[(e, d + 1, s2)] - 1)
-                            objective_expr.append(5 * rot_pen_var)
+                            objective_expr.append(BACKWARD_ROTATION_PENALTY_WEIGHT * rot_pen_var)
 
     if cal_ctx:
         for e in range(request.num_employees):
             for d in range(request.num_days):
                 if cal_ctx.is_holiday(d) or cal_ctx.is_sunday(d):
                     work_d = quicksum(x[(e, d, s)] for s in range(num_shifts))
-                    objective_expr.append(1 * work_d)
+                    objective_expr.append(HOLIDAY_SUNDAY_PENALTY_WEIGHT * work_d)
 
     if objective_expr:
         model.setObjective(quicksum(objective_expr), "minimize")

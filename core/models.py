@@ -2,7 +2,7 @@ from pydantic import BaseModel, Field, model_validator
 from typing import Dict, List, Optional, Literal
 import datetime as dt
 from core.calendar_utils import CalendarContext
-from core.shift_rules import ShiftDefinition, get_default_three_shift_system
+from core.shift_rules import ShiftDefinition, get_default_two_shift_system, get_default_three_shift_system
 
 class EmployeePreference(BaseModel):
     pref_date: Optional[dt.date] = Field(None, description="Konkretna data preferencji (np. 2026-11-06)", example="2026-11-06")
@@ -71,8 +71,29 @@ class ScheduleRequest(BaseModel):
             ]
 
         # 2. Walidacja zmian
-        if not self.shifts:
-            self.shifts = get_default_three_shift_system()
+        shifts_explicitly_set = "shifts" in self.model_fields_set and bool(self.shifts)
+        if not shifts_explicitly_set:
+            duration = self.shift_hours if self.shift_hours is not None else 8
+            if self.num_shifts is not None:
+                if self.num_shifts <= 0:
+                    raise ValueError("num_shifts musi być większe od 0")
+                if self.num_shifts == 2:
+                    self.shifts = get_default_two_shift_system(duration_hours=duration)
+                elif self.num_shifts == 3 and duration == 8:
+                    self.shifts = get_default_three_shift_system()
+                else:
+                    step = max(1, 24 // self.num_shifts)
+                    self.shifts = [
+                        ShiftDefinition(
+                            id=s_idx,
+                            name=f"Zmiana_{s_idx} ({duration}h)",
+                            start_hour=(6 + s_idx * step) % 24,
+                            duration_hours=duration,
+                        )
+                        for s_idx in range(self.num_shifts)
+                    ]
+            elif not self.shifts:
+                self.shifts = get_default_three_shift_system()
         self.num_shifts = len(self.shifts)
 
         # 3. Walidacja dat
